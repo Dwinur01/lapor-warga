@@ -1,0 +1,295 @@
+// ============================================================================
+// CARA KERJA SKEMA INI (dari yang paling sepele sampai yang paling penting)
+// 1. Nama kolom pendek & konsisten; tipe dipilih hemat (varchar/decimal(10,7)).
+// 2. Enum membatasi nilai (status, urgensi, peran) -> data "ngawur" ditolak database.
+// 3. @@index membuat daftar & peta tetap cepat saat laporan banyak.
+// 4. Relasi + onDelete: foto/log/komentar ikut terhapus bersama laporan; notifikasi dilepas (SetNull).
+// 5. OTP, refresh token, password disimpan sebagai HASH, bukan teks asli.
+// 6. ReportDraft = ruang tunggu hasil AI (2 jam) sebelum warga mengirim laporan.
+// 7. Membuat laporan = tulis Report + ReportPhoto + StatusLog + Notification dalam SATU transaksi.
+// 8. slaDueAt disimpan sebagai tanggal agar laporan "Terlambat" mudah dicari.
+// 9. Nilai AI (ai*) dan nilai final dipisah + aiCorrected -> akurasi AI bisa dihitung jujur.
+// 10. PALING PENTING: StatusLog hanya bertambah (append-only) = jejak audit yang tak bisa
+//     ditimpa; anonimisasi akun menjaga privasi tanpa menghapus bukti laporan.
+// ============================================================================
+
+// LaporWarga - Prisma schema (MySQL 8)
+// Jalankan: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- ENUM ----------
+enum Role {
+  CITIZEN
+  OFFICER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum ReportStatus {
+  BARU
+  DIVERIFIKASI
+  DIPROSES
+  SELESAI
+  DITOLAK
+}
+
+enum Urgency {
+  RENDAH
+  SEDANG
+  TINGGI
+  KRITIS
+}
+
+enum AiStatus {
+  PENDING
+  SUCCESS
+  LOW_CONFIDENCE
+  NOT_A_PROBLEM
+  FAILED
+}
+
+enum PhotoKind {
+  REPORT
+  PROOF
+}
+
+// ---------- MASTER ----------
+model Department {
+  id          Int        @id @default(autoincrement())
+  code        String     @unique @db.VarChar(30)
+  name        String     @db.VarChar(150)
+  description String?    @db.Text
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  users       User[]
+  categories  Category[]
+  reports     Report[]
+}
+
+model Category {
+  id            Int         @id @default(autoincrement())
+  slug          String      @unique @db.VarChar(50)   // jalan-rusak, sampah, banjir, pju-mati, drainase, pohon, fasum, lainnya
+  name          String      @db.VarChar(100)
+  icon          String?     @db.VarChar(50)
+  departmentId  Int?                                  // routing default kategori -> dinas
+  isActive      Boolean     @default(true)
+
+  department    Department? @relation(fields: [departmentId], references: [id])
+  reports       Report[]    @relation("FinalCategory")
+  aiReports     Report[]    @relation("AiCategory")
+
+  @@index([departmentId])
+}
+
+model Setting {
+  key       String   @id @db.VarChar(80)   // ai_confidence_threshold, sla_kritis_hours, dst.
+  value     String   @db.VarChar(500)
+  updatedAt DateTime @updatedAt
+}
+
+// ---------- PENGGUNA ----------
+model User {
+  id            String       @id @default(uuid())
+  name          String       @db.VarChar(120)
+  phone         String?      @unique @db.VarChar(20)
+  email         String?      @unique @db.VarChar(150)
+  passwordHash  String?      @db.VarChar(100)        // hanya admin/petugas
+  googleId      String?      @unique @db.VarChar(64)
+  avatarUrl     String?      @db.VarChar(300)
+  role          Role         @default(CITIZEN)
+  departmentId  Int?
+  isActive      Boolean      @default(true)
+  consentAt     DateTime?                               // persetujuan privasi
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  department    Department?  @relation(fields: [departmentId], references: [id])
+  reports       Report[]     @relation("Reporter")
+  assigned      Report[]     @relation("Assignee")
+  comments      Comment[]
+  supports      Support[]
+  notifications Notification[]
+  statusLogs    StatusLog[]
+  refreshTokens RefreshToken[]
+
+  @@index([role, departmentId])
+}
+
+model OtpCode {
+  id        String   @id @default(uuid())
+  phone     String   @db.VarChar(20)
+  codeHash  String   @db.VarChar(100)
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique @db.VarChar(100)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ---------- LAPORAN ----------
+model Report {
+  id              String       @id @default(uuid())
+  ticketCode      String       @unique @db.VarChar(20)      // LW-2026-000123
+  reporterId      String
+  isAnonymous     Boolean      @default(false)
+
+  title           String       @db.VarChar(200)
+  description     String?      @db.Text
+
+  // lokasi
+  latitude        Decimal      @db.Decimal(10, 7)
+  longitude       Decimal      @db.Decimal(10, 7)
+  address         String?      @db.VarChar(300)
+  district        String?      @db.VarChar(100)             // kecamatan
+  village         String?      @db.VarChar(100)             // desa/kelurahan
+
+  // nilai final (setelah koreksi)
+  categoryId      Int
+  urgency         Urgency
+  departmentId    Int?
+  assigneeId      String?
+  status          ReportStatus @default(BARU)
+  rejectReason    String?      @db.VarChar(300)
+  slaDueAt        DateTime?
+  resolvedAt      DateTime?
+
+  // hasil AI (disimpan apa adanya untuk audit & akurasi)
+  aiStatus        AiStatus     @default(PENDING)
+  aiCategoryId    Int?
+  aiUrgency       Urgency?
+  aiConfidence    Float?                                      // 0..1
+  aiReason        String?      @db.Text
+  aiSummary       String?      @db.VarChar(300)
+  aiRaw           Json?
+  aiCorrected     Boolean      @default(false)               // true jika kategori/urgensi/dinas diubah
+
+  supportCount    Int          @default(0)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  reporter        User         @relation("Reporter", fields: [reporterId], references: [id])
+  assignee        User?        @relation("Assignee", fields: [assigneeId], references: [id])
+  category        Category     @relation("FinalCategory", fields: [categoryId], references: [id])
+  aiCategory      Category?    @relation("AiCategory", fields: [aiCategoryId], references: [id])
+  department      Department?  @relation(fields: [departmentId], references: [id])
+
+  photos          ReportPhoto[]
+  statusLogs      StatusLog[]
+  comments        Comment[]
+  supports        Support[]
+  notifications   Notification[]
+
+  @@index([status, urgency])
+  @@index([departmentId, status])
+  @@index([categoryId])
+  @@index([reporterId])
+  @@index([latitude, longitude])
+  @@index([createdAt])
+}
+
+model ReportPhoto {
+  id        String    @id @default(uuid())
+  reportId  String
+  url       String    @db.VarChar(300)
+  kind      PhotoKind @default(REPORT)
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  report    Report    @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@index([reportId, kind])
+}
+
+model StatusLog {
+  id         String        @id @default(uuid())
+  reportId   String
+  fromStatus ReportStatus?
+  toStatus   ReportStatus
+  note       String?       @db.VarChar(500)
+  actorId    String?
+  createdAt  DateTime      @default(now())
+
+  report     Report        @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  actor      User?         @relation(fields: [actorId], references: [id])
+
+  @@index([reportId, createdAt])
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  reportId   String
+  userId     String
+  body       String   @db.VarChar(1000)
+  isInternal Boolean  @default(false)     // catatan internal admin, tidak tampil ke publik
+  createdAt  DateTime @default(now())
+
+  report     Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@index([reportId, createdAt])
+}
+
+model Support {
+  reportId  String
+  userId    String
+  createdAt DateTime @default(now())
+
+  report    Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([reportId, userId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  reportId  String?
+  title     String   @db.VarChar(150)
+  body      String   @db.VarChar(300)
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  report    Report?  @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead, createdAt])
+}
+
+// Draf hasil analisis AI (sebelum laporan dikirim)
+model ReportDraft {
+  id           String   @id @default(uuid())
+  userId       String
+  photoUrls    Json                              // array url foto sementara
+  latitude     Decimal  @db.Decimal(10, 7)
+  longitude    Decimal  @db.Decimal(10, 7)
+  description  String?  @db.Text
+  aiResult     Json?                             // hasil triase tervalidasi
+  expiresAt    DateTime                          // misal 2 jam
+  createdAt    DateTime @default(now())
+
+  @@index([userId, expiresAt])
+}

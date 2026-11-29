@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#fffbff", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#004c6e", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#89ceff", "primary-container": "#1d4ed8", "surface-container-highest": "#d3e4fe", "primary-fixed-dim": "#b7c4ff", "surface": "#f8f9ff", "secondary-fixed-dim": "#c3c0ff", "tertiary-container": "#00628d", "on-error": "#ffffff", "on-tertiary-container": "#abdaff", "surface-container-high": "#dce9ff", "surface-tint": "#2151da", "error": "#ba1a1a", "on-tertiary-fixed": "#001e2f", "on-primary-fixed-variant": "#0039b5", "tertiary-fixed": "#c9e6ff", "surface-variant": "#d3e4fe", "on-tertiary": "#ffffff", "primary-fixed": "#dce1ff", "on-primary-fixed": "#001551", "outline": "#747686", "surface-dim": "#cbdbf5", "on-background": "#0b1c30", "secondary-container": "#645efb", "error-container": "#ffdad6", "surface-bright": "#f8f9ff", "on-primary": "#ffffff", "on-secondary-fixed": "#0f0069", "outline-variant": "#c4c5d7", "on-secondary-fixed-variant": "#3323cc", "inverse-primary": "#b7c4ff", "surface-container": "#e5eeff", "tertiary": "#00496b", "on-surface": "#0b1c30", "on-error-container": "#93000a", "secondary-fixed": "#e2dfff", "inverse-surface": "#213145", "background": "#f8f9ff", "on-surface-variant": "#434655", "on-primary-container": "#cad3ff", "primary": "#0037b0", "secondary": "#4b41e1" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "margin": "1.25rem", "space-xl": "2rem", "space-sm": "0.5rem", "space-2xl": "3rem", "gutter": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-log": "1.25rem" }, "fontFamily": { "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-28 px-gutter flex flex-col justify-center gap-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Kembali" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate tracking-tight">Unggah Foto &amp; Bukti</h1></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div><div class="flex items-center justify-between w-full pt-space-xs px-space-xs gap-space-sm"><div class="flex-1 flex flex-col gap-1"><div class="h-1.5 w-full rounded-full bg-primary transition-all duration-300"></div><span class="font-label-sm text-label-sm text-primary font-semibold text-center">1. Bukti</span></div><div class="flex-1 flex flex-col gap-1"><div class="h-1.5 w-full rounded-full bg-surface-container-highest transition-all duration-300"></div><span class="font-label-sm text-label-sm text-on-surface-variant text-center">2. Lokasi</span></div><div class="flex-1 flex flex-col gap-1"><div class="h-1.5 w-full rounded-full bg-surface-container-highest transition-all duration-300"></div><span class="font-label-sm text-label-sm text-on-surface-variant text-center">3. Rincian</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-28 pb-safe bg-surface"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Interactive Viewfinder Container -->
+<div class="relative w-full h-[340px] rounded-lg overflow-hidden bg-inverse-surface shadow-md flex flex-col justify-between p-4 select-none">
+<!-- Camera Feed Mock via Image Placeholder -->
+<div class="absolute inset-0 bg-cover bg-center opacity-85 pointer-events-none" data-alt="Realistic clear smartphone camera viewfinder view of a damaged cracked asphalt urban street with a prominent pothole in South Jakarta, captured in daytime overcast lighting with sharp details of the road texture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDL1R7z5QU4j-KEHaF6sRljQYUAHb5aMhxMw7PjT9ZtWvzEcdtoHV7kWuCsZEIhFbz0rI7Z-2fPADUm8dFD_MBH_YgbPkY6R-4SybGsGsbjxSGlH63ACy1ruiF_42ETUptr3B-bPBa4uE6RI6yL9SrIEVqqBOXuchWCgLQpttkxZTlxvrQ0wM66oaoP-_T2vUNkpRXDhsNN6CL4MlBsuPQ02JTNe7ksMyAk1HW6KLI')"></div>
+<!-- Rule of Thirds 3x3 Grid Overlay -->
+<div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none opacity-20">
+<div class="border-r border-b border-surface-container-lowest"></div>
+<div class="border-r border-b border-surface-container-lowest"></div>
+<div class="border-b border-surface-container-lowest"></div>
+<div class="border-r border-b border-surface-container-lowest"></div>
+<div class="border-r border-b border-surface-container-lowest"></div>
+<div class="border-b border-surface-container-lowest"></div>
+<div class="border-r border-surface-container-lowest"></div>
+<div class="border-r border-surface-container-lowest"></div>
+<div></div>
+</div>
+<!-- Viewfinder Corner Framing Brackets -->
+<div class="absolute inset-4 pointer-events-none flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<svg class="w-6 h-6 text-surface-container-lowest drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M3 9V5a2 2 0 012-2h4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="w-6 h-6 text-surface-container-lowest drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M15 3h4a2 2 0 012 2v4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="flex justify-between items-end">
+<svg class="w-6 h-6 text-surface-container-lowest drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M3 15v4a2 2 0 002 2h4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<svg class="w-6 h-6 text-surface-container-lowest drop-shadow" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M21 15v4a2 2 0 01-2 2h-4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+<!-- AI Scan Reticle Center Focus -->
+<div class="absolute inset-0 m-auto w-24 h-24 pointer-events-none flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-primary/20 animate-ping absolute"></div>
+<div class="w-20 h-20 rounded-full border border-primary-fixed-dim/60 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm animate-pulse">filter_center_focus</span>
+</div>
+</div>
+<!-- Top Floating Guidance Pill -->
+<div class="relative z-10 self-center">
+<div class="bg-inverse-surface/75 backdrop-blur-md px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-primary-fixed-dim text-[16px]">visibility</span>
+<span class="font-label-md text-label-md text-inverse-on-surface tracking-wide">
+          Arahkan ke objek masalah, pastikan terlihat jelas
+        </span>
+</div>
+</div>
+<!-- Bottom Watermark & Sensor Info -->
+<div class="relative z-10 flex items-end justify-between">
+<div class="bg-inverse-surface/80 backdrop-blur-md px-2.5 py-1.5 rounded-DEFAULT flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[15px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-inverse-on-surface font-semibold leading-tight">Jl. Fatmawati No. 12, Jaksel</span>
+<span class="font-label-sm text-label-sm text-outline-variant font-normal">Lat -6.291, Long 106.798</span>
+</div>
+</div>
+<div class="bg-inverse-surface/80 backdrop-blur-md px-2 py-1 rounded-DEFAULT text-inverse-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim animate-pulse"></span>
+        AI Ready
+      </div>
+</div>
+</div>
+<!-- Camera Action Controls Row -->
+<div class="flex items-center justify-between px-6 py-1">
+<!-- Gallery Picker -->
+<button aria-label="Pilih dari Galeri" class="w-12 h-12 rounded-DEFAULT bg-surface-container-high text-on-surface-variant flex items-center justify-center active:scale-95 transition-transform shadow-sm" id="btnGallery" type="button">
+<span class="material-symbols-outlined text-[24px]">photo_library</span>
+</button>
+<!-- Prominent Shutter Button -->
+<button aria-label="Ambil Foto" class="w-[72px] h-[72px] rounded-full bg-surface-container-lowest p-1.5 shadow-md active:scale-90 transition-transform flex items-center justify-center focus:outline-none" id="btnShutter" type="button">
+<div class="w-full h-full rounded-full bg-primary flex items-center justify-center shadow-inner hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-primary text-[28px]">photo_camera</span>
+</div>
+</button>
+<!-- Flash Toggle -->
+<button aria-label="Nyalakan Lampu Kilat" class="w-12 h-12 rounded-DEFAULT bg-surface-container-high text-on-surface-variant flex items-center justify-center active:scale-95 transition-all shadow-sm" id="btnFlash" onclick="this.classList.toggle('bg-primary-fixed'); this.classList.toggle('text-on-primary-fixed');" type="button">
+<span class="material-symbols-outlined text-[22px]">flash_on</span>
+</button>
+</div>
+<!-- Evidence Photo Strip (Up to 3 Slots) -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Foto Bukti Terlampir</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Maks. 3 Foto</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Slot 1: Active Captured Photo -->
+<div class="relative h-24 rounded-DEFAULT overflow-hidden bg-surface-container shadow-sm group">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close-up shot of cracked asphalt pothole ready for municipal road maintenance inspection" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALTC1QfGW6KTHtluUyuFi37YiKisPxkX-Uj6NXDTGWrmoPOZS2bb7SITbMbt7NeTbFGawXuyLKTeoAonCu7EK0vR0uwbHsxXoWroTSTJDieF_hXIWkqKgaDk3gA0r3JmWpb_EC3s24mtfXuF_LLHLRxlgqWcqKjSudSfy0dyO8yZYN3xkdgEKhWgQ2bKwDreNx_SV_kQUsl_x3_1a_KmMRj-Ysj6Js2MH0MzCTBgM')"></div>
+<!-- Status Badge -->
+<div class="absolute top-1 left-1 bg-primary text-on-primary rounded-full px-1.5 py-0.5 flex items-center gap-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-tight">Foto 1 (Utama)</span>
+</div>
+<!-- Remove button -->
+<button aria-label="Hapus Foto 1" class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-inverse-surface/75 text-inverse-on-surface flex items-center justify-center active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Slot 2: Add Next Photo -->
+<button class="h-24 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all flex flex-col items-center justify-center gap-1 p-2 text-center text-primary" type="button">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">add_a_photo</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-primary leading-tight">+ Tambah Foto</span>
+</button>
+<!-- Slot 3: Empty State Slot -->
+<div class="h-24 rounded-DEFAULT bg-surface-container-lowest/60 flex flex-col items-center justify-center gap-1 p-2 text-center text-outline-variant select-none">
+<span class="material-symbols-outlined text-[22px]">image</span>
+<span class="font-label-sm text-label-sm text-outline font-normal">Slot 3</span>
+</div>
+</div>
+</div>
+<!-- Friendly Pro-Tip Card -->
+<div class="bg-surface-container-low rounded-DEFAULT p-3 flex items-start gap-2.5 shadow-sm">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed flex items-center justify-center flex-shrink-0 text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+</div>
+<div class="flex-1">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+<span class="font-semibold text-on-surface">Tips:</span> Ambil foto dari jarak 2-3 meter &amp; hindari pencahayaan terlalu gelap agar AI mudah menganalisis tingkat kerusakan.
+      </p>
+</div>
+</div>
+<!-- Sticky Actions Bar -->
+<div class="pt-2 flex items-center gap-3">
+<!-- Retake Button -->
+<button class="flex-1 h-[52px] rounded-DEFAULT bg-surface-container hover:bg-surface-container-high active:scale-98 transition-all flex items-center justify-center gap-1.5 text-on-surface font-label-lg text-label-lg font-semibold" id="btnRetake" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Ulangi Foto</span>
+</button>
+<!-- Primary Confirm & Proceed Button -->
+<button class="flex-[1.4] h-[52px] rounded-DEFAULT bg-primary text-on-primary active:scale-98 hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-md font-label-lg text-label-lg font-semibold" id="btnProceed" type="button">
+<span>Gunakan Foto (1/3)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+  (function () {
+    const shutter = document.getElementById('shutter-press') || document.getElementById('btnShutter');
+    if (shutter) {
+      shutter.addEventListener('click', () => {
+        if (navigator.vibrate) navigator.vibrate(40);
+      });
+    }
+  })();
+</script></main></body></html>

@@ -1,0 +1,3 @@
+imagePath,expectedCategory,expectedUrgency,description
+# Contoh baris:
+# samples/jalan-1.jpg,jalan-rusak,TINGGI,Lubang di jalan utama Gresik

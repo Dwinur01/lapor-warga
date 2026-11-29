@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline-variant":"#c4c5d7","secondary-fixed-dim":"#c3c0ff","on-secondary-fixed-variant":"#3323cc","inverse-surface":"#213145","surface-dim":"#cbdbf5","tertiary-fixed-dim":"#89ceff","on-surface-variant":"#434655","error-container":"#ffdad6","surface-bright":"#f8f9ff","on-secondary":"#ffffff","secondary-fixed":"#e2dfff","on-tertiary-container":"#abdaff","surface-variant":"#d3e4fe","error":"#ba1a1a","surface-container":"#e5eeff","primary":"#0037b0","primary-fixed-dim":"#b7c4ff","on-error-container":"#93000a","surface-container-high":"#dce9ff","on-primary-container":"#cad3ff","on-secondary-fixed":"#0f0069","on-primary-fixed":"#001551","on-tertiary-fixed-variant":"#004c6e","on-surface":"#0b1c30","primary-container":"#1d4ed8","background":"#f8f9ff","surface":"#f8f9ff","surface-container-low":"#eff4ff","surface-tint":"#2151da","tertiary-fixed":"#c9e6ff","on-tertiary":"#ffffff","secondary":"#4b41e1","on-secondary-container":"#fffbff","surface-container-lowest":"#ffffff","tertiary-container":"#00628d","on-tertiary-fixed":"#001e2f","on-primary":"#ffffff","on-background":"#0b1c30","outline":"#747686","secondary-container":"#645efb","inverse-primary":"#b7c4ff","on-error":"#ffffff","inverse-on-surface":"#eaf1ff","surface-container-highest":"#d3e4fe","tertiary":"#00496b","on-primary-fixed-variant":"#0039b5","primary-fixed":"#dce1ff"},"borderRadius":{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},"spacing":{"margin":"1.25rem","space-sm":"0.5rem","space-lg":"1.5rem","gutter":"1rem","space-md":"1rem","space-2xl":"3rem","space-xl":"2rem","space-xs":"0.25rem","space-log":"1.25rem"},"fontFamily":{"label-lg":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-[260px] bg-primary text-on-primary z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-[72px] px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-[10px] bg-primary-container flex items-center justify-center relative"><span class="material-symbols-outlined text-on-primary text-[20px]">location_on</span><span class="material-symbols-outlined text-on-primary text-[12px] absolute -top-0.5 -right-0.5">campaign</span></div><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">LaporWarga</span><span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase">ADMIN</span></div></div><nav class="px-space-md py-space-md flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-semibold border-l-[3px] border-on-primary"><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label-lg text-label-lg">Dashboard</span></a><a aria-current="page" class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm transition-colors bg-primary-container text-on-primary font-semibold border-l-[3px] border-on-primary" data-path="laporan" href="#"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-label-lg text-label-lg">Laporan</span></a><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="peta" href="#"><span class="material-symbols-outlined text-[20px]">map</span><span class="font-label-lg text-label-lg">Peta</span></a><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="analitik" href="#"><span class="material-symbols-outlined text-[20px]">analytics</span><span class="font-label-lg text-label-lg">Analitik</span></a><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="petugas" href="#"><span class="material-symbols-outlined text-[20px]">engineering</span><span class="font-label-lg text-label-lg">Petugas</span></a><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="dinas" href="#"><span class="material-symbols-outlined text-[20px]">account_balance</span><span class="font-label-lg text-label-lg">Dinas</span></a><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="pengguna" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span class="font-label-lg text-label-lg">Pengguna</span></a><a class="h-11 px-space-md rounded-[10px] flex items-center gap-space-sm text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-lg text-label-lg">Pengaturan</span></a></nav></div><div class="p-space-md"><div class="p-space-sm rounded-[10px] bg-primary-container/60 flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-9 h-9 rounded-full bg-on-primary/20 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[20px]">person</span></div><div class="min-w-0"><p class="font-label-lg text-label-lg text-on-primary truncate">Dr. Hendra Wijaya</p><p class="font-body-sm text-body-sm text-on-primary-container truncate">Admin Kota / Dinas</p></div></div><button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors shrink-0" title="Keluar" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-[72px] bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-xl flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-sm font-label-lg text-label-lg text-on-surface-variant"><span>Admin</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface">LaporWarga</span></div><div class="w-[420px] h-10 px-space-md rounded-[10px] bg-surface-container-low flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm flex-1"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span><input class="w-full bg-transparent outline-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant" placeholder="Cari laporan, petugas, atau wilayah..." type="text"/></div><span class="px-2 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm shadow-[0_1px_2px_rgba(0,0,0,0.05)]">Ctrl K</span></div><div class="flex items-center gap-space-md"><button class="h-9 px-space-md rounded-[10px] bg-surface-container-low text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span>30 hari terakhir</span><span class="material-symbols-outlined text-[18px]">expand_more</span></button><button class="relative w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="w-2 h-2 rounded-full bg-error absolute top-2 right-2"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="pt-[72px] bg-surface min-h-screen"><div class="p-space-xl"><div class="flex flex-col w-full gap-space-lg">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary bg-primary-fixed px-2.5 py-1 rounded-full">Operasional Harian</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pembaruan langsung • Kota Bandung</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Manajemen Laporan</h1>
+</div>
+<div class="flex items-center gap-space-md">
+<div aria-label="Tampilan Laporan" class="p-1 rounded-2xl bg-surface-container-low flex items-center gap-1 shadow-sm" role="group">
+<button class="h-10 px-space-md rounded-xl bg-surface-container-lowest text-primary font-label-lg text-label-lg flex items-center gap-space-xs shadow-sm transition-all" id="btn-view-table" onclick="switchView('table')" type="button">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+<span>Tabel</span>
+</button>
+<button class="h-10 px-space-md rounded-xl text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-all" id="btn-view-kanban" onclick="switchView('kanban')" type="button">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span>
+<span>Kanban</span>
+</button>
+</div>
+<button class="h-11 px-space-lg rounded-2xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-space-sm shadow-md hover:bg-primary-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Tambah Laporan Manual</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md">
+<div class="grid grid-cols-12 gap-space-sm items-center">
+<div class="col-span-3 h-11 px-space-md rounded-xl bg-surface-container-low flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="w-full bg-transparent outline-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant" id="filter-search" placeholder="Cari tiket, judul, atau pelapor..." type="text"/>
+</div>
+<div class="col-span-9 flex flex-wrap items-center gap-space-sm">
+<div class="relative flex-1 min-w-[120px]">
+<select class="w-full h-11 pl-3 pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none appearance-none cursor-pointer hover:bg-surface-container transition-colors" id="filter-kategori">
+<option value="">Kategori: Semua</option>
+<option value="infrastruktur">Infrastruktur</option>
+<option value="kebersihan">Kebersihan</option>
+<option value="lalu-lintas">Lalu Lintas</option>
+<option value="pju">PJU &amp; Listrik</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative flex-1 min-w-[120px]">
+<select class="w-full h-11 pl-3 pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none appearance-none cursor-pointer hover:bg-surface-container transition-colors" id="filter-urgensi">
+<option value="">Urgensi: Semua</option>
+<option value="kritis">Kritis</option>
+<option value="tinggi">Tinggi</option>
+<option value="sedang">Sedang</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative flex-1 min-w-[120px]">
+<select class="w-full h-11 pl-3 pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none appearance-none cursor-pointer hover:bg-surface-container transition-colors" id="filter-status">
+<option value="">Status: Semua</option>
+<option value="baru">Baru</option>
+<option value="diverifikasi">Diverifikasi</option>
+<option value="diproses">Diproses</option>
+<option value="selesai">Selesai</option>
+<option value="ditolak">Ditolak</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative flex-1 min-w-[120px]">
+<select class="w-full h-11 pl-3 pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none appearance-none cursor-pointer hover:bg-surface-container transition-colors" id="filter-dinas">
+<option value="">Dinas: Semua</option>
+<option value="dpu">Dinas PU</option>
+<option value="dlh">Dinas LH</option>
+<option value="dishub">Dishub</option>
+<option value="satpol">Satpol PP</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative flex-1 min-w-[120px]">
+<select class="w-full h-11 pl-3 pr-8 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none appearance-none cursor-pointer hover:bg-surface-container transition-colors" id="filter-wilayah">
+<option value="">Wilayah: Semua</option>
+<option value="coblong">Kec. Coblong</option>
+<option value="cicendo">Kec. Cicendo</option>
+<option value="antapani">Kec. Antapani</option>
+<option value="sukajadi">Kec. Sukajadi</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<button class="h-11 px-3 rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md flex items-center gap-space-xs hover:bg-surface-container transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span>1 - 30 Apr 2026</span>
+</button>
+<button class="h-11 px-space-md rounded-xl bg-surface-container text-primary font-label-lg text-label-lg flex items-center gap-space-xs hover:bg-primary-fixed transition-colors shrink-0" onclick="resetFilters()" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Reset</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-low p-1.5 rounded-2xl" id="status-tabs">
+<button class="tab-btn h-10 px-space-md rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-space-xs shadow-sm transition-all" onclick="selectTab(this)" type="button">
+<span>Semua</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">248</span>
+</button>
+<button class="tab-btn h-10 px-space-md rounded-xl text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-all" onclick="selectTab(this)" type="button">
+<span>Baru</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">32</span>
+</button>
+<button class="tab-btn h-10 px-space-md rounded-xl text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-all" onclick="selectTab(this)" type="button">
+<span>Diverifikasi</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">41</span>
+</button>
+<button class="tab-btn h-10 px-space-md rounded-xl text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-all" onclick="selectTab(this)" type="button">
+<span>Diproses</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">97</span>
+</button>
+<button class="tab-btn h-10 px-space-md rounded-xl text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-all" onclick="selectTab(this)" type="button">
+<span>Selesai</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">74</span>
+</button>
+<button class="tab-btn h-10 px-space-md rounded-xl text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-all" onclick="selectTab(this)" type="button">
+<span>Ditolak</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">4</span>
+</button>
+</div>
+<div class="h-12 px-space-md rounded-2xl bg-primary-fixed text-on-primary-fixed flex items-center gap-space-md shadow-sm transition-all" id="bulk-toolbar">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-lg text-label-lg text-on-primary-fixed" id="selected-count">2 dipilih</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-3 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-primary hover:text-on-primary transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">account_balance</span>
+<span>Tetapkan Dinas</span>
+</button>
+<button class="h-9 px-3 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-primary hover:text-on-primary transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<span>Ubah Status</span>
+</button>
+<button class="h-9 px-3 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-primary hover:text-on-primary transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">engineering</span>
+<span>Tugaskan</span>
+</button>
+<button class="h-9 px-3 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-primary hover:text-on-primary transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Ekspor</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col" id="view-table">
+<div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+<table class="w-full text-left border-collapse">
+<thead class="sticky top-0 z-10 bg-surface-container-low text-on-surface-variant">
+<tr class="h-12">
+<th class="pl-space-md pr-2 w-12">
+<input class="w-4 h-4 rounded accent-primary cursor-pointer" id="select-all" onclick="toggleAllRows(this)" type="checkbox"/>
+</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer hover:text-primary">
+<div class="flex items-center gap-1">
+<span>Tiket</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer hover:text-primary">
+<div class="flex items-center gap-1">
+<span>Laporan</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer hover:text-primary">
+<div class="flex items-center gap-1">
+<span>Kategori</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer hover:text-primary">
+<div class="flex items-center gap-1">
+<span>Urgensi</span>
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</div>
+</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap">Dinas</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap">Lokasi</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer hover:text-primary">
+<div class="flex items-center gap-1">
+<span>Status</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap">Petugas</th>
+<th class="px-3 font-label-md text-label-md uppercase tracking-wider whitespace-nowrap cursor-pointer hover:text-primary">
+<div class="flex items-center gap-1">
+<span>Waktu</span>
+<span class="material-symbols-outlined text-[16px]">unfold_more</span>
+</div>
+</th>
+<th class="pl-2 pr-space-md text-right font-label-md text-label-md uppercase tracking-wider">Aksi</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<tr class="h-16 bg-primary-fixed/30 hover:bg-surface-container-low transition-colors">
+<td class="pl-space-md pr-2">
+<input checked="" class="row-checkbox w-4 h-4 rounded accent-primary cursor-pointer" onchange="updateSelection()" type="checkbox"/>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-primary">#LW-2026-000123</span>
+</td>
+<td class="px-3">
+<div class="flex items-center gap-space-sm min-w-[240px]">
+<img class="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm" data-alt="Foto lubang jalan aspal cukup dalam di jalan perkotaan Indonesia dengan genangan air hujan, pencahayaan siang hari natural, gaya dokumenter warga yang jelas dan realistis" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDay8jb3Ua0JkP7tbPNW4Od0TtIOnsTZCS5aa7ppELdvv3cw8q4-D6lYUvs6Yd-s1zrcKsJq7fw-MrfezQYzFKqZxka7hxIxps6U1vZuJoM1pPOcS3kKZfDph9C1CYUj38EvVPQlm7QeIbeJnIS5FRQdkcUMY5L_p34eJxPN96uXp421njscCRT7P1wPZe3J9lF4u_iCTie2LQ5udI6FI3USpfQ0Z66J0yBA3F7zKU"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate max-w-[210px]">Jalan berlubang dalam di tikungan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelapor: Budi Santoso</p>
+</div>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">Infrastruktur</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Kritis
+              </span>
+</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface">Dinas PU</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface-variant">Jl. Dago No. 45</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">Diproses</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm shrink-0">AR</div>
+<span class="font-body-md text-body-md text-on-surface">Andi Rahmat</span>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">10 mnt lalu</td>
+<td class="pl-2 pr-space-md text-right">
+<button class="w-9 h-9 rounded-xl hover:bg-surface-container inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="h-16 bg-primary-fixed/30 hover:bg-surface-container-low transition-colors">
+<td class="pl-space-md pr-2">
+<input checked="" class="row-checkbox w-4 h-4 rounded accent-primary cursor-pointer" onchange="updateSelection()" type="checkbox"/>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-primary">#LW-2026-000122</span>
+</td>
+<td class="px-3">
+<div class="flex items-center gap-space-sm min-w-[240px]">
+<img class="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm" data-alt="Tumpukan sampah rumah tangga di pinggir trotoar pasar tradisional Indonesia pada pagi hari, cahaya matahari lembut, foto laporan warga yang tajam dan informatif" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkQXhYGv5YiNVSYk9BaQutuT9Pe-El7zpAfdZGPh4BjUJqWFh7lQya3zmpL5gSVxYtsph605_89nmqlEjyuvkLdbMefaG1LekSMWRPk5RL9H5D-MGw_kLX7J1efCpXH3orxGp-l7JCA8Nw3MxAXH3r8uPQBTTUvlGHeX0QfRzMpHyS-YRxCGOgG8tZA5zcaA_JRO3LhuJO2P9Q4hXkbJ_linD_Tuzv1D2Wd7O2IzI"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate max-w-[210px]">Tumpukan sampah belum diangkut</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelapor: Siti Aminah</p>
+</div>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">Kebersihan</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Tinggi
+              </span>
+</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface">Dinas LH</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface-variant">Pasar Kosambi</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">Baru</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="font-body-sm text-body-sm text-outline italic">Belum ditugaskan</span>
+</td>
+<td class="px-3 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">28 mnt lalu</td>
+<td class="pl-2 pr-space-md text-right">
+<button class="w-9 h-9 rounded-xl hover:bg-surface-container inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="h-16 bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<td class="pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded accent-primary cursor-pointer" onchange="updateSelection()" type="checkbox"/>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-primary">#LW-2026-000121</span>
+</td>
+<td class="px-3">
+<div class="flex items-center gap-space-sm min-w-[240px]">
+<img class="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm" data-alt="Tiang lampu penerangan jalan umum yang padam di persimpangan jalan perumahan pada senja hari, suasana biru keunguan lembut, foto dokumenter warga" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN27sLEyeikCZHREbi2QzsEis8qZo8-1Hi94gVCtC4mFF8k1RM1VuaX9C7O0f9Lom3u31Hm_CCH9xajComuCTQ8TPuhFCLcW7ttBq9N8zFCU3WcBYcqu-sXDGx05_moS4KysHTkoJnrCYDkxTAvjlgKfJ8hPs54uoxglk0CW3TVYHMez4AMsYtiT9F3VaU5knIkHguh48CT2oHm9gzYzUU5o1PuFbHL16ZkQJuPUA"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate max-w-[210px]">Lampu PJU padam 3 titik beruntun</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelapor: Hendri Kusuma</p>
+</div>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">PJU &amp; Listrik</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Sedang
+              </span>
+</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface">Dinas PU</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface-variant">Jl. Antapani Raya</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md">Diverifikasi</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-sm text-label-sm shrink-0">DS</div>
+<span class="font-body-md text-body-md text-on-surface">Dedi Suryadi</span>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">1 jam lalu</td>
+<td class="pl-2 pr-space-md text-right">
+<button class="w-9 h-9 rounded-xl hover:bg-surface-container inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="h-16 hover:bg-surface-container-low transition-colors">
+<td class="pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded accent-primary cursor-pointer" onchange="updateSelection()" type="checkbox"/>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-primary">#LW-2026-000120</span>
+</td>
+<td class="px-3">
+<div class="flex items-center gap-space-sm min-w-[240px]">
+<img class="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm" data-alt="Saluran drainase tersumbat daun dan plastik di pinggir jalan kota setelah hujan, pencahayaan alami mendung, foto laporan infrastruktur warga" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzzH_Byf_zEB14sQbER1QePc-hi-5sTWA9AO7d75ZeOMQagOYdnsmqXvvEODmCDYA_rUM8sRN8pcMH1YrbqMMJZtgvDjGFGJhfGJoDbm_IpEie2Qb1Mithf_fxX4X1y_WvE3Gbo1VUjqGh2mayrPimr7BjDy_QqqJRHk_BHjIaJ1YeooSt7KfEg3x_lG_vQHHz-ZH15dF_Ge1788AGilZvcx4c8e3UZYu8fJfzbho"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate max-w-[210px]">Drainase tersumbat memicu genangan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelapor: Rina Marlina</p>
+</div>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">Infrastruktur</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Tinggi
+              </span>
+</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface">Dinas PU</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface-variant">Cicendo Barat</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">Selesai</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm shrink-0">BW</div>
+<span class="font-body-md text-body-md text-on-surface">Bagus Wicaksono</span>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">3 jam lalu</td>
+<td class="pl-2 pr-space-md text-right">
+<button class="w-9 h-9 rounded-xl hover:bg-surface-container inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="h-16 bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<td class="pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded accent-primary cursor-pointer" onchange="updateSelection()" type="checkbox"/>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-primary">#LW-2026-000119</span>
+</td>
+<td class="px-3">
+<div class="flex items-center gap-space-sm min-w-[240px]">
+<img class="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm" data-alt="Rambu lalu lintas miring di persimpangan jalan raya perkotaan Indonesia dengan latar belakang pepohonan hijau, pencahayaan pagi cerah" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEd-Eu6MaLzGFM4s-lgz8bTBsIB1eeUnCx0urd1B0CzCQBEfgscY-SFJ9aSCTOVJPDBs3kMiCr37tgkP7yUpVdIf1lP3aPqcxwSqWD3XfHZiT2YWk4S9OpzLdvd7LbAtlw-GWQT7ll2tnTFN7_iE4YJSkclXmlbOPSSNkQnIXiPEOnOzdIhQG5i6z4kghURCwmIPxYAiWhjBURPeiNi6I3Y8qfULNzSwGSIEeCO2g"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate max-w-[210px]">Rambu lalu lintas miring hampir roboh</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pelapor: Agus Pratama</p>
+</div>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">Lalu Lintas</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Kritis
+              </span>
+</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface">Dishub</td>
+<td class="px-3 whitespace-nowrap font-body-md text-body-md text-on-surface-variant">Simpang Pasteur</td>
+<td class="px-3 whitespace-nowrap">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">Diproses</span>
+</td>
+<td class="px-3 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm shrink-0">YN</div>
+<span class="font-body-md text-body-md text-on-surface">Yusuf Nugroho</span>
+</div>
+</td>
+<td class="px-3 whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">5 jam lalu</td>
+<td class="pl-2 pr-space-md text-right">
+<button class="w-9 h-9 rounded-xl hover:bg-surface-container inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<span class="font-body-md text-body-md text-on-surface-variant">Menampilkan <strong class="text-on-surface">1-20</strong> dari <strong class="text-on-surface">248</strong> laporan</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Baris per halaman:</span>
+<select class="h-9 px-2.5 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md outline-none shadow-sm cursor-pointer">
+<option selected="" value="20">20</option>
+<option value="50">50</option>
+<option value="100">100</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center shadow-sm" type="button">1</button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg flex items-center justify-center transition-colors shadow-sm" type="button">2</button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg flex items-center justify-center transition-colors shadow-sm" type="button">3</button>
+<span class="px-2 text-on-surface-variant font-label-lg text-label-lg">...</span>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg flex items-center justify-center transition-colors shadow-sm" type="button">13</button>
+<button class="w-9 h-9 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden grid-cols-4 gap-space-md" id="view-kanban">
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Baru</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">32</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary">#LW-2026-000122</span>
+<p class="font-label-lg text-label-lg text-on-surface">Tumpukan sampah belum diangkut</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pasar Kosambi • Dinas LH</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Diverifikasi</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">41</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary">#LW-2026-000121</span>
+<p class="font-label-lg text-label-lg text-on-surface">Lampu PJU padam 3 titik beruntun</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jl. Antapani Raya • Dinas PU</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Diproses</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">97</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary">#LW-2026-000123</span>
+<p class="font-label-lg text-label-lg text-on-surface">Jalan berlubang dalam di tikungan</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jl. Dago No. 45 • Andi Rahmat</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Selesai</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">74</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary">#LW-2026-000120</span>
+<p class="font-label-lg text-label-lg text-on-surface">Drainase tersumbat memicu genangan</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cicendo Barat • Bagus Wicaksono</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchView(mode) {
+    const tableEl = document.getElementById('view-table');
+    const kanbanEl = document.getElementById('view-kanban');
+    const btnTable = document.getElementById('btn-view-table');
+    const btnKanban = document.getElementById('btn-view-kanban');
+
+    if (mode === 'table') {
+      tableEl.classList.remove('hidden');
+      tableEl.classList.add('flex');
+      kanbanEl.classList.add('hidden');
+      kanbanEl.classList.remove('grid');
+      btnTable.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnTable.classList.remove('text-on-surface-variant');
+      btnKanban.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnKanban.classList.add('text-on-surface-variant');
+    } else {
+      tableEl.classList.add('hidden');
+      tableEl.classList.remove('flex');
+      kanbanEl.classList.remove('hidden');
+      kanbanEl.classList.add('grid');
+      btnKanban.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnKanban.classList.remove('text-on-surface-variant');
+      btnTable.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btnTable.classList.add('text-on-surface-variant');
+    }
+  }
+
+  function updateSelection() {
+    const checkboxes = document.querySelectorAll('.row-checkbox');
+    const checked = Array.from(checkboxes).filter(cb => cb.checked);
+    const toolbar = document.getElementById('bulk-toolbar');
+    const countLabel = document.getElementById('selected-count');
+
+    checkboxes.forEach(cb => {
+      const row = cb.closest('tr');
+      if (cb.checked) {
+        row.classList.add('bg-primary-fixed/30');
+      } else {
+        row.classList.remove('bg-primary-fixed/30');
+      }
+    });
+
+    if (checked.length > 0) {
+      toolbar.classList.remove('hidden');
+      toolbar.classList.add('flex');
+      countLabel.textContent = checked.length + ' dipilih';
+    } else {
+      toolbar.classList.add('hidden');
+      toolbar.classList.remove('flex');
+    }
+  }
+
+  function toggleAllRows(master) {
+    const checkboxes = document.querySelectorAll('.row-checkbox');
+    checkboxes.forEach(cb => {
+      cb.checked = master.checked;
+    });
+    updateSelection();
+  }
+
+  function selectTab(btn) {
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(t => {
+      t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+      t.classList.add('text-on-surface-variant', 'hover:bg-surface-container-lowest', 'hover:text-on-surface');
+    });
+    btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+    btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-lowest', 'hover:text-on-surface');
+  }
+
+  function resetFilters() {
+    document.getElementById('filter-search').value = '';
+    document.getElementById('filter-kategori').value = '';
+    document.getElementById('filter-urgensi').value = '';
+    document.getElementById('filter-status').value = '';
+    document.getElementById('filter-dinas').value = '';
+    document.getElementById('filter-wilayah').value = '';
+  }
+</script></div></main></div></body></html>

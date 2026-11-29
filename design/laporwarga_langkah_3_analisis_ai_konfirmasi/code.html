@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#fffbff", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#004c6e", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#89ceff", "primary-container": "#1d4ed8", "surface-container-highest": "#d3e4fe", "primary-fixed-dim": "#b7c4ff", "surface": "#f8f9ff", "secondary-fixed-dim": "#c3c0ff", "tertiary-container": "#00628d", "on-error": "#ffffff", "on-tertiary-container": "#abdaff", "surface-container-high": "#dce9ff", "surface-tint": "#2151da", "error": "#ba1a1a", "on-tertiary-fixed": "#001e2f", "on-primary-fixed-variant": "#0039b5", "tertiary-fixed": "#c9e6ff", "surface-variant": "#d3e4fe", "on-tertiary": "#ffffff", "primary-fixed": "#dce1ff", "on-primary-fixed": "#001551", "outline": "#747686", "surface-dim": "#cbdbf5", "on-background": "#0b1c30", "secondary-container": "#645efb", "error-container": "#ffdad6", "surface-bright": "#f8f9ff", "on-primary": "#ffffff", "on-secondary-fixed": "#0f0069", "outline-variant": "#c4c5d7", "on-secondary-fixed-variant": "#3323cc", "inverse-primary": "#b7c4ff", "surface-container": "#e5eeff", "tertiary": "#00496b", "on-surface": "#0b1c30", "on-error-container": "#93000a", "secondary-fixed": "#e2dfff", "inverse-surface": "#213145", "background": "#f8f9ff", "on-surface-variant": "#434655", "on-primary-container": "#cad3ff", "primary": "#0037b0", "secondary": "#4b41e1" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "margin": "1.25rem", "space-xl": "2rem", "space-sm": "0.5rem", "space-2xl": "3rem", "gutter": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem", "space-log": "1.25rem" }, "fontFamily": { "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "600" }], "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "display-lg": ["40px", { "lineHeight": "48px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-28 px-gutter flex flex-col justify-center gap-space-xs"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Kembali" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate tracking-tight">Rincian &amp; Kategori Laporan</h1></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div><div class="flex items-center justify-between w-full pt-space-xs px-space-xs gap-space-sm"><div class="flex-1 flex flex-col gap-1"><div class="h-1.5 w-full rounded-full bg-primary transition-all duration-300"></div><span class="font-label-sm text-label-sm text-primary font-semibold text-center">1. Bukti</span></div><div class="flex-1 flex flex-col gap-1"><div class="h-1.5 w-full rounded-full bg-surface-container-highest transition-all duration-300"></div><span class="font-label-sm text-label-sm text-on-surface-variant text-center">2. Lokasi</span></div><div class="flex-1 flex flex-col gap-1"><div class="h-1.5 w-full rounded-full bg-surface-container-highest transition-all duration-300"></div><span class="font-label-sm text-label-sm text-on-surface-variant text-center">3. Rincian</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-28 pb-safe bg-surface"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Stepper Indicator Sync (Overlaid Step Pill) -->
+<div class="flex items-center justify-between px-space-xs py-1.5 bg-surface-container rounded-full">
+<div class="flex items-center gap-1.5 pl-2">
+<div class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">1. Bukti</span>
+</div>
+<div class="h-0.5 w-6 bg-secondary/30 rounded-full"></div>
+<div class="flex items-center gap-1.5">
+<div class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">2. Lokasi</span>
+</div>
+<div class="h-0.5 w-6 bg-secondary rounded-full"></div>
+<div class="flex items-center gap-1.5 pr-2">
+<div class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="font-label-sm text-label-sm font-bold">3</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">AI Triage</span>
+</div>
+</div>
+<!-- AI Gemini Status Banner -->
+<div class="relative overflow-hidden rounded-lg bg-surface-container-high p-3.5 shadow-sm space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1">
+            Dianalisis Gemini 1.5 Pro
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Model Computer Vision VisiPublik</span>
+</div>
+</div>
+<div class="px-2.5 py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md font-semibold">94% Yakin</span>
+</div>
+</div>
+<!-- Mini Progress Confidence Bar -->
+<div class="space-y-1">
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-700" style="width: 94%;"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Akurasi Visual Lapangan</span>
+<span class="font-label-sm text-label-sm font-medium text-secondary">Tinggi (High Fidelity)</span>
+</div>
+</div>
+</div>
+<!-- Photo Preview with AI Bounding Box Overlay -->
+<div class="relative h-44 w-full rounded-lg overflow-hidden shadow-sm bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A realistic close-up civic photo of a hazardous deep asphalt pothole on a busy Indonesian urban avenue in Jakarta. Wet road texture, daylight, yellow traffic lane markings, surrounded by realistic asphalt cracks, sharp documentary photography style with clean natural tones matching cool blue civic palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfAsIoghYcP0NJPWhBftnrhxt7xkllbPKI-hYzx8rHcxu5TkAW3YxO91I3vhQGbrXqhaNg6va1zr7cT2vnBiDaDkTstMuwMuHY_CNYzcPB6TS4ClPzW6ndZoaUEZ77O-73yF3pFj2yUCvxJQciHBDrd-4ZVwIYNVqZCFJmH88dxXUkVpEBLi3gdR0fdJ3G4p17fN-dMYoyLMWGLs4uLQo57WuFfJr8ThDau8gPvjM"/>
+<!-- Dark Scrim for Overlay Readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-inverse-surface/30"></div>
+<!-- AI Bounding Box Overlay -->
+<div class="absolute top-6 left-8 right-12 bottom-9 rounded-md bg-secondary/15 shadow-[0_0_12px_rgba(100,94,251,0.35)] flex flex-col justify-between p-2 pointer-events-none">
+<div class="self-start px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">center_focus_strong</span>
+<span>Pothole / Jalan Rusak • 94%</span>
+</div>
+<div class="self-end px-1.5 py-0.5 rounded bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm">
+        Area: ~1.2m²
+      </div>
+</div>
+<!-- Geotag & Time Stamp -->
+<div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-surface-container-lowest">
+<div class="flex items-center gap-1 font-label-sm text-label-sm drop-shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed-dim">location_on</span>
+<span class="truncate max-w-[200px]">Jl. RS. Fatmawati No. 42, Cilandak</span>
+</div>
+<span class="font-label-sm text-label-sm opacity-90 font-medium">Hari ini, 10:14 WIB</span>
+</div>
+<!-- Retake Photo Small Ghost Floating Button -->
+<button class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface text-label-sm font-label-sm font-medium shadow-sm flex items-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Ganti Foto</span>
+</button>
+</div>
+<!-- Primary AI Triage Result Card -->
+<div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm space-y-4">
+<!-- Header of the Card -->
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Hasil Analisis Otomatis</h2>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold bg-primary-fixed px-2 py-0.5 rounded-full">
+        Perlu Tinjauan
+      </span>
+</div>
+<!-- Row 1: Problem Category -->
+<div class="p-3 bg-surface-container-low rounded-DEFAULT space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Kategori Terdeteksi</span>
+<button class="font-label-md text-label-md text-primary font-semibold hover:underline flex items-center gap-0.5 active:opacity-75" type="button">
+<span>Ubah</span>
+<span class="material-symbols-outlined text-[14px]">tune</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">traffic</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">Jalan Rusak &amp; Berlubang</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Infrastruktur &amp; Lalu Lintas</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Urgency Level (Semantics Danger) -->
+<div class="p-3 bg-error-container rounded-DEFAULT space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-error-container font-semibold tracking-wide uppercase">Tingkat Urgensi Masalah</span>
+<div class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-xs">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span>TINGGI / KRITIS</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-error-container leading-relaxed">
+        Lubang sedalam ~15cm di lajur aktif berkecepatan sedang, potensi fatal bagi pengendara sepeda motor khususnya saat malam dan hujan lebat.
+      </p>
+</div>
+<!-- Row 3: Target Institution & SLA -->
+<div class="p-3 bg-surface-container-low rounded-DEFAULT space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Instansi Penanggung Jawab</span>
+<button class="font-label-md text-label-md text-primary font-semibold hover:underline flex items-center gap-0.5 active:opacity-75" type="button">
+<span>Ubah</span>
+<span class="material-symbols-outlined text-[14px]">apartment</span>
+</button>
+</div>
+<div class="flex items-start gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface leading-snug">
+            Dinas Bina Marga &amp; Tata Ruang Prov. DKI Jakarta
+          </span>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+              Estimasi SLA Tanggap: <strong class="text-on-surface font-semibold">Maks. 2x24 Jam Kerja</strong>
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editable Report Title & Summary Section -->
+<div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface font-semibold flex items-center gap-1.5" for="reportTitleInput">
+<span>Judul Laporan</span>
+<span class="text-error font-body-sm">*</span>
+</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dibuat Otomatis</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-DEFAULT py-3 pl-3.5 pr-10 outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_#1d4ed8] transition-all" id="reportTitleInput" type="text" value="Aspal Ambles dan Berlubang di Jl. Fatmawati"/>
+<button aria-label="Edit Judul" class="absolute right-2.5 p-1 rounded-full text-on-surface-variant hover:text-primary active:bg-surface-container transition-colors" onclick="document.getElementById('reportTitleInput').focus()" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<!-- Citizen Freedom Disclaimer -->
+<div class="flex items-start gap-2 p-2.5 rounded-DEFAULT bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Anda memiliki hak penuh untuk mengubah judul, kategori, dan instansi tujuan jika rekomendasi AI dirasa kurang sesuai sebelum dikirimkan.
+      </p>
+</div>
+</div>
+<!-- Action Sticky Bar Area -->
+<div class="pt-2 space-y-2.5">
+<button class="w-full h-[52px] bg-primary-container text-on-primary rounded-DEFAULT font-label-lg text-label-lg font-semibold shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 hover:bg-primary" id="submitReportBtn" type="button">
+<span>Kirim Laporan Resmi</span>
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+<button class="w-full h-11 bg-transparent text-primary hover:bg-surface-container-low rounded-DEFAULT font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-1" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Kembali ke Langkah Sebelumnya</span>
+</button>
+</div>
+</div>
+<script>
+  // Micro-interaction delight for submission
+  const submitBtn = document.getElementById('submitReportBtn');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.disabled = true;
+      this.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memvalidasi Data...</span>';
+      setTimeout(() => {
+        this.innerHTML = '<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' 1;">check_circle</span><span>Laporan Terkirim!</span>';
+        this.classList.remove('bg-primary-container');
+        this.classList.add('bg-secondary');
+      }, 1000);
+    });
+  }
+</script></main></body></html>

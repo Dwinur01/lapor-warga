@@ -1,0 +1,567 @@
+openapi: 3.0.3
+info:
+  title: LaporWarga API
+  version: 1.0.0
+  description: |
+    Kontrak API inti LaporWarga. Rincian lengkap dan aturan bisnis ada di docs/04-API-SPEC.md dan docs/02-SRS.md.
+    Jika ada selisih, SRS adalah sumber kebenaran.
+
+    CARA KERJA API (dari yang paling sepele sampai yang paling penting):
+    1. Semua respons berbentuk {success, data, meta} atau {success:false, error}.
+    2. Daftar dipaginasi (page, limit maks 50) dan dapat diurutkan.
+    3. Error memakai kode baku (VALIDATION_ERROR, RATE_LIMITED, AI_UNAVAILABLE, dst.).
+    4. Access token dikirim lewat header Bearer; refresh token ada di cookie httpOnly.
+    5. Upload foto memakai multipart; server memeriksa isi, mengompres, membuang EXIF.
+    6. Rate limit per grup endpoint melindungi biaya AI dan mencegah spam.
+    7. Alur dua langkah: /reports/analyze menghasilkan draftId, /reports memfinalkan.
+    8. Perubahan status divalidasi server (409 bila transisi tidak sah; SELESAI wajib bukti).
+    9. PALING PENTING: otorisasi dicek di server pada setiap endpoint (peran, kepemilikan, batas dinas).
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Lokal
+tags:
+  - name: Auth
+  - name: Referensi
+  - name: Laporan
+  - name: Notifikasi
+  - name: Admin
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Urgency:
+      type: string
+      enum: [RENDAH, SEDANG, TINGGI, KRITIS]
+    ReportStatus:
+      type: string
+      enum: [BARU, DIVERIFIKASI, DIPROSES, SELESAI, DITOLAK]
+    AiStatus:
+      type: string
+      enum: [PENDING, SUCCESS, LOW_CONFIDENCE, NOT_A_PROBLEM, FAILED]
+    Role:
+      type: string
+      enum: [CITIZEN, OFFICER, ADMIN, SUPER_ADMIN]
+
+    Error:
+      type: object
+      required: [success, error]
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_ERROR, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, FILE_TOO_LARGE, UNSUPPORTED_MEDIA, AI_NOT_A_PROBLEM, RATE_LIMITED, AI_UNAVAILABLE, INTERNAL_ERROR]
+            message: { type: string }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+
+    Meta:
+      type: object
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+
+    User:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+        avatarUrl: { type: string, nullable: true }
+
+    Category:
+      type: object
+      properties:
+        id: { type: integer }
+        slug: { type: string, example: jalan-rusak }
+        name: { type: string }
+        icon: { type: string, nullable: true }
+
+    Department:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+
+    Photo:
+      type: object
+      properties:
+        id: { type: string }
+        url: { type: string }
+        kind: { type: string, enum: [REPORT, PROOF] }
+
+    TimelineItem:
+      type: object
+      properties:
+        toStatus: { $ref: '#/components/schemas/ReportStatus' }
+        note: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+
+    AiResult:
+      type: object
+      properties:
+        status: { $ref: '#/components/schemas/AiStatus' }
+        isProblem: { type: boolean }
+        category: { $ref: '#/components/schemas/Category' }
+        urgency: { $ref: '#/components/schemas/Urgency' }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        reason: { type: string }
+        title: { type: string }
+        summary: { type: string }
+        department: { $ref: '#/components/schemas/Department' }
+        needsManualCategory: { type: boolean }
+
+    ReportSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        ticketCode: { type: string, example: LW-2026-000123 }
+        title: { type: string }
+        status: { $ref: '#/components/schemas/ReportStatus' }
+        urgency: { $ref: '#/components/schemas/Urgency' }
+        category: { $ref: '#/components/schemas/Category' }
+        address: { type: string, nullable: true }
+        latitude: { type: number }
+        longitude: { type: number }
+        thumbnailUrl: { type: string, nullable: true }
+        supportCount: { type: integer }
+        createdAt: { type: string, format: date-time }
+
+    ReportDetail:
+      allOf:
+        - $ref: '#/components/schemas/ReportSummary'
+        - type: object
+          properties:
+            description: { type: string, nullable: true }
+            isAnonymous: { type: boolean }
+            reporterName: { type: string, nullable: true, description: Null bila anonim }
+            department: { $ref: '#/components/schemas/Department' }
+            assignee: { type: object, nullable: true, properties: { id: { type: string }, name: { type: string } } }
+            ai: { $ref: '#/components/schemas/AiResult' }
+            photos: { type: array, items: { $ref: '#/components/schemas/Photo' } }
+            timeline: { type: array, items: { $ref: '#/components/schemas/TimelineItem' } }
+            slaDueAt: { type: string, format: date-time, nullable: true }
+
+    CreateReportRequest:
+      type: object
+      required: [draftId, title, categoryId, urgency, address]
+      properties:
+        draftId: { type: string, format: uuid }
+        title: { type: string, maxLength: 200 }
+        description: { type: string, maxLength: 300 }
+        categoryId: { type: integer }
+        urgency: { $ref: '#/components/schemas/Urgency' }
+        departmentId: { type: integer }
+        address: { type: string, maxLength: 300 }
+        isAnonymous: { type: boolean, default: false }
+
+    StatusChangeRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { $ref: '#/components/schemas/ReportStatus' }
+        note: { type: string, maxLength: 500 }
+        rejectReason: { type: string, maxLength: 300, description: Wajib bila status DITOLAK }
+
+  responses:
+    Unauthorized:
+      description: Token tidak ada/kedaluwarsa
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Peran tidak berhak
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Validation:
+      description: Input tidak valid
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    RateLimited:
+      description: Terlalu banyak permintaan
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+paths:
+  /auth/otp/request:
+    post:
+      tags: [Auth]
+      summary: Minta OTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone]
+              properties:
+                phone: { type: string, example: '+6281234567890' }
+      responses:
+        '200': { description: OTP dikirim }
+        '400': { $ref: '#/components/responses/Validation' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /auth/otp/verify:
+    post:
+      tags: [Auth]
+      summary: Verifikasi OTP dan masuk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone, code]
+              properties:
+                phone: { type: string }
+                code: { type: string, minLength: 6, maxLength: 6 }
+                name: { type: string, description: Wajib untuk pengguna baru }
+      responses:
+        '200':
+          description: Berhasil (set cookie refresh token httpOnly)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      accessToken: { type: string }
+                      user: { $ref: '#/components/schemas/User' }
+        '400': { $ref: '#/components/responses/Validation' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /auth/admin/login:
+    post:
+      tags: [Auth]
+      summary: Login admin/petugas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200': { description: Berhasil }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Perbarui access token (cookie refresh)
+      responses:
+        '200': { description: Token baru }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /me:
+    get:
+      tags: [Auth]
+      security: [{ bearerAuth: [] }]
+      summary: Profil sendiri
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /categories:
+    get:
+      tags: [Referensi]
+      summary: Daftar kategori aktif
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data: { type: array, items: { $ref: '#/components/schemas/Category' } }
+
+  /departments:
+    get:
+      tags: [Referensi]
+      summary: Daftar dinas aktif
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data: { type: array, items: { $ref: '#/components/schemas/Department' } }
+
+  /reports/analyze:
+    post:
+      tags: [Laporan]
+      security: [{ bearerAuth: [] }]
+      summary: Analisis foto dengan AI dan buat draf
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [photos, latitude, longitude]
+              properties:
+                photos:
+                  type: array
+                  minItems: 1
+                  maxItems: 3
+                  items: { type: string, format: binary }
+                latitude: { type: number }
+                longitude: { type: number }
+                description: { type: string, maxLength: 300 }
+      responses:
+        '200':
+          description: Hasil analisis
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      draftId: { type: string, format: uuid }
+                      ai: { $ref: '#/components/schemas/AiResult' }
+        '413': { description: Foto terlalu besar }
+        '415': { description: Tipe file tidak didukung }
+        '422': { description: Foto bukan masalah publik (AI_NOT_A_PROBLEM) }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '502': { description: AI tidak tersedia (AI_UNAVAILABLE), lanjut mode manual }
+
+  /reports:
+    post:
+      tags: [Laporan]
+      security: [{ bearerAuth: [] }]
+      summary: Kirim laporan final
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateReportRequest' }
+      responses:
+        '201':
+          description: Laporan dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data: { $ref: '#/components/schemas/ReportDetail' }
+        '400': { $ref: '#/components/responses/Validation' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /reports/mine:
+    get:
+      tags: [Laporan]
+      security: [{ bearerAuth: [] }]
+      summary: Laporan saya
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/ReportStatus' } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: limit, in: query, schema: { type: integer, default: 20, maximum: 50 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data: { type: array, items: { $ref: '#/components/schemas/ReportSummary' } }
+                  meta: { $ref: '#/components/schemas/Meta' }
+
+  /reports/public:
+    get:
+      tags: [Laporan]
+      summary: Laporan publik (peta dan terdekat)
+      parameters:
+        - { name: bbox, in: query, schema: { type: string, example: '112.5,-7.3,112.8,-7.0' } }
+        - { name: near, in: query, schema: { type: string, example: '-7.155,112.657' } }
+        - { name: radius, in: query, schema: { type: integer, description: meter } }
+        - { name: categoryId, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/ReportStatus' } }
+        - { name: urgency, in: query, schema: { $ref: '#/components/schemas/Urgency' } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data: { type: array, items: { $ref: '#/components/schemas/ReportSummary' } }
+
+  /reports/{id}:
+    get:
+      tags: [Laporan]
+      summary: Detail laporan
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data: { $ref: '#/components/schemas/ReportDetail' }
+        '404': { description: Tidak ditemukan }
+
+  /reports/{id}/support:
+    post:
+      tags: [Laporan]
+      security: [{ bearerAuth: [] }]
+      summary: Dukung laporan (idempoten)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: OK }
+    delete:
+      tags: [Laporan]
+      security: [{ bearerAuth: [] }]
+      summary: Batal dukung
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: OK }
+
+  /notifications:
+    get:
+      tags: [Notifikasi]
+      security: [{ bearerAuth: [] }]
+      summary: Daftar notifikasi
+      parameters:
+        - { name: unread, in: query, schema: { type: boolean } }
+      responses:
+        '200': { description: OK }
+
+  /admin/dashboard:
+    get:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Ringkasan dashboard
+      parameters:
+        - { name: range, in: query, schema: { type: string, enum: [7d, 30d, 90d], default: 30d } }
+      responses:
+        '200': { description: OK }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /admin/reports:
+    get:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Tabel laporan dengan filter
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: categoryId, in: query, schema: { type: integer } }
+        - { name: urgency, in: query, schema: { $ref: '#/components/schemas/Urgency' } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/ReportStatus' } }
+        - { name: departmentId, in: query, schema: { type: integer } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - { name: page, in: query, schema: { type: integer } }
+        - { name: limit, in: query, schema: { type: integer, maximum: 50 } }
+        - { name: sort, in: query, schema: { type: string, example: 'createdAt:desc' } }
+      responses:
+        '200': { description: OK }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /admin/reports/{id}/ai-correction:
+    patch:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Koreksi hasil AI
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                categoryId: { type: integer }
+                urgency: { $ref: '#/components/schemas/Urgency' }
+                departmentId: { type: integer }
+      responses:
+        '200': { description: OK }
+
+  /admin/reports/{id}/assign:
+    patch:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Tetapkan dinas dan petugas
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [departmentId]
+              properties:
+                departmentId: { type: integer }
+                assigneeId: { type: string, format: uuid }
+      responses:
+        '200': { description: OK }
+
+  /admin/reports/{id}/status:
+    patch:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Ubah status (validasi transisi, bukti wajib untuk SELESAI)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusChangeRequest' }
+      responses:
+        '200': { description: OK }
+        '409': { description: Transisi tidak valid atau bukti belum ada }
+
+  /admin/reports/{id}/proof:
+    post:
+      tags: [Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Unggah foto bukti penyelesaian
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photos:
+                  type: array
+                  items: { type: string, format: binary }
+      responses:
+        '201': { description: OK }

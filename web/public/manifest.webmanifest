@@ -1,0 +1,17 @@
+{
+  "name": "LaporWarga — Pelaporan Masalah Publik",
+  "short_name": "LaporWarga",
+  "description": "Platform pelaporan masalah publik dengan triase AI untuk Kabupaten Gresik.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f9ff",
+  "theme_color": "#0037b0",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
