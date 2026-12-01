@@ -53,8 +53,8 @@ export function ProfilePage() {
   };
 
   return (
-    <CitizenShell>
-      <header className="px-5 py-4 bg-surface-container-lowest border-b border-outline-variant/30">
+    <CitizenShell maxWidth="3xl">
+      <header className="px-5 md:px-6 py-4 bg-surface-container-lowest md:bg-transparent border-b border-outline-variant/30 md:border-b-0">
         <h1 className="text-headline-md text-on-surface">Profil Saya</h1>
       </header>
 

@@ -30,7 +30,7 @@ export function MyReportsPage() {
 
   return (
     <CitizenShell>
-      <header className="px-5 py-4 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between">
+      <header className="px-5 md:px-6 py-4 bg-surface-container-lowest md:bg-transparent border-b border-outline-variant/30 md:border-b-0 flex items-center justify-between">
         <h1 className="text-headline-md text-on-surface">Laporan Saya</h1>
         <button
           type="button"
@@ -42,7 +42,7 @@ export function MyReportsPage() {
         </button>
       </header>
 
-      <div className="px-5 pt-3 pb-2 flex gap-2 overflow-x-auto">
+      <div className="px-5 md:px-6 pt-3 pb-2 flex gap-2 overflow-x-auto">
         {STATUS_TABS.map((tab) => (
           <button
             key={tab.value}
@@ -51,7 +51,7 @@ export function MyReportsPage() {
             className={`shrink-0 min-h-[38px] rounded-full px-3.5 text-label-md transition-colors ${
               statusFilter === tab.value
                 ? 'bg-primary text-on-primary'
-                : 'bg-surface-container-low text-on-surface-variant'
+                : 'bg-surface-container-low md:bg-surface-container-lowest text-on-surface-variant'
             }`}
           >
             {tab.label}
@@ -59,24 +59,27 @@ export function MyReportsPage() {
         ))}
       </div>
 
-      <div className="p-5 flex flex-col gap-3">
+      <div className="p-5 md:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         {query.isLoading && (
           <>
+            <ReportCardSkeleton />
             <ReportCardSkeleton />
             <ReportCardSkeleton />
           </>
         )}
 
         {query.data && query.data.length === 0 && (
-          <EmptyState
-            title="Belum ada laporan"
-            description="Laporan yang Anda kirim akan muncul di sini beserta status penanganannya."
-            action={
-              <Link to="/lapor">
-                <Button size="sm">Buat Laporan Pertama</Button>
-              </Link>
-            }
-          />
+          <div className="md:col-span-2 lg:col-span-3">
+            <EmptyState
+              title="Belum ada laporan"
+              description="Laporan yang Anda kirim akan muncul di sini beserta status penanganannya."
+              action={
+                <Link to="/lapor">
+                  <Button size="sm">Buat Laporan Pertama</Button>
+                </Link>
+              }
+            />
+          </div>
         )}
 
         {query.data?.map((report) => <ReportCard key={report.id} report={report} />)}

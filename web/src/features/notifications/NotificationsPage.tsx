@@ -33,8 +33,8 @@ export function NotificationsPage() {
   });
 
   return (
-    <CitizenShell>
-      <header className="px-5 py-4 bg-surface-container-lowest border-b border-outline-variant/30 flex items-center justify-between">
+    <CitizenShell maxWidth="3xl">
+      <header className="px-5 md:px-6 py-4 bg-surface-container-lowest md:bg-transparent border-b border-outline-variant/30 md:border-b-0 flex items-center justify-between">
         <h1 className="text-headline-md text-on-surface">Notifikasi</h1>
         <Button
           size="sm"

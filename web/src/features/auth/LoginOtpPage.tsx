@@ -94,8 +94,8 @@ export function LoginOtpPage() {
   };
 
   return (
-    <CitizenShell hideBottomNav>
-      <div className="p-6 flex flex-col gap-6">
+    <CitizenShell hideBottomNav maxWidth="md">
+      <div className="p-6 md:my-auto md:rounded-lg md:border md:border-outline-variant/40 md:bg-surface-container-lowest md:shadow-sm flex flex-col gap-6">
         <div className="flex items-center gap-3">
           {step === 'otp' && (
             <button

@@ -17,8 +17,8 @@ export function ReportSuccessPage() {
   };
 
   return (
-    <CitizenShell hideBottomNav>
-      <div className="min-h-screen flex flex-col justify-center p-6 gap-6">
+    <CitizenShell hideBottomNav maxWidth="md">
+      <div className="min-h-screen md:min-h-0 md:my-auto flex flex-col justify-center p-6 gap-6">
         <div className="flex flex-col items-center text-center">
           <div className="h-20 w-20 rounded-full bg-urgency-rendah text-urgency-rendah-text flex items-center justify-center mb-4">
             <CheckCircle2 className="h-10 w-10" />

@@ -10,7 +10,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigasi utama"
-      className="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-md bg-surface-container-lowest/95 backdrop-blur border-t border-outline-variant/40 px-2 py-1.5"
+      className="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full bg-surface-container-lowest/95 backdrop-blur border-t border-outline-variant/40 px-2 py-1.5"
     >
       <div className="flex items-center justify-around">
         <NavLink to="/beranda" className={linkClass}>

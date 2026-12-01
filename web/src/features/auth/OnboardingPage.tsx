@@ -40,8 +40,8 @@ export function OnboardingPage() {
   };
 
   return (
-    <CitizenShell hideBottomNav>
-      <div className="min-h-screen flex flex-col justify-between p-6">
+    <CitizenShell hideBottomNav maxWidth="md">
+      <div className="min-h-screen md:min-h-0 md:my-auto md:rounded-lg md:border md:border-outline-variant/40 md:bg-surface-container-lowest md:shadow-sm flex flex-col justify-between p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-9 w-9 rounded-[10px] bg-primary flex items-center justify-center text-on-primary font-bold text-label-lg">

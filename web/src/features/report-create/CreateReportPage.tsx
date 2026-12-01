@@ -283,8 +283,9 @@ export function CreateReportPage() {
     'Belum dipilih';
 
   return (
-    <CitizenShell hideBottomNav>
-      <header className="px-4 py-3 bg-surface-container-lowest border-b border-outline-variant/30 flex flex-col gap-3">
+    <CitizenShell hideBottomNav maxWidth="3xl">
+      <div className="md:my-6 md:rounded-lg md:border md:border-outline-variant/40 md:bg-surface-container-lowest md:shadow-sm md:overflow-hidden">
+        <header className="px-4 py-3 bg-surface-container-lowest border-b border-outline-variant/30 flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -609,6 +610,7 @@ export function CreateReportPage() {
             </Button>
           </>
         )}
+      </div>
       </div>
     </CitizenShell>
   );
