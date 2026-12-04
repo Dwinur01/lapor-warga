@@ -6,10 +6,10 @@ LaporWarga adalah platform pelaporan masalah fasilitas & lingkungan publik untuk
 
 ### Aplikasi Warga (Mobile-first 375px + PWA)
 - **Masuk via OTP**: Nomor HP Indonesia (`08...` / `+628...`), batas kirim ulang 60 detik, rotasi refresh token (`httpOnly` cookie).
-- **Wizard Lapor 3 Langkah**:
-  1. Unggah/ambil 1–3 foto dengan tips privasi (kompresi Sharp + hapus EXIF di server).
-  2. Lokasi GPS otomatis, pin peta Leaflet yang dapat digeser, reverse geocoding ber-cache, chip deskripsi cepat, opsi lapor anonim, serta dukungan draf offline (IndexedDB).
-  3. Triase AI Gemini: usulan kategori, urgensi, judul, ringkasan, dan dinas tujuan dari tabel routing, dengan opsi ubah per baris, varian confidence rendah, penolakan foto non-masalah (`422`), dan mode manual saat AI gagal (`502`).
+- **Wizard Lapor 3 Langkah** (`/lapor/foto`, `/lapor/lokasi`, `/lapor/analisis`, `/lapor/sukses/:ticket`):
+  1. Unggah/ambil 1–3 foto dengan tips privasi (kompresi di klien maks 1600 px JPEG q=0,8 + verifikasi magic bytes & hapus EXIF di server).
+  2. Lokasi GPS otomatis dengan indikator akurasi, konfirmasi pin peta Leaflet yang stabil & dapat digeser, reverse geocoding ber-cache, chip deskripsi cepat, opsi lapor anonim, serta persistensi wizard & dukungan draf offline (IndexedDB).
+  3. Triase AI Gemini (dengan batas kuota harian & circuit breaker): usulan kategori, urgensi, judul, ringkasan, dan dinas tujuan dari tabel routing, opsi ubah per baris, deteksi laporan serupa dalam radius 150 m, varian confidence rendah, penolakan foto non-masalah (`422`), dan mode manual saat AI gagal (`502`).
 - **Pelacakan & Interaksi**: Tiket unik `LW-YYYY-NNNNNN`, slider foto sebelum/sesudah, timeline status, dukungan idempoten, komentar publik, peta publik ber-cluster, dan notifikasi dalam aplikasi.
 
 ### Portal Admin & Petugas (Desktop 1440px)
@@ -51,15 +51,14 @@ LaporWarga adalah platform pelaporan masalah fasilitas & lingkungan publik untuk
 docker compose up --build -d
 ```
 Layanan akan berjalan pada:
-- Web (Nginx + reverse proxy `/api` & `/uploads`): `http://localhost`
-- API Server: `http://localhost:4000/api/v1/health`
-- MySQL 8: port `3306`
+- Web (Nginx + reverse proxy `/api` & `/uploads`, header keamanan CSP, gzip, `client_max_body_size 26M`): `http://localhost`
+- API Server & MySQL 8: berjalan di jaringan internal Docker (tidak dipublikasikan ke host demi keamanan).
 
 Untuk mengisi data awal Gresik ke container:
 ```bash
-docker compose exec server npx prisma db push --schema=prisma/schema.prisma
+docker compose exec server npx prisma migrate deploy --schema=prisma/schema.prisma
 ```
-*(atau jalankan `npm run seed --workspace server` ke `DATABASE_URL` container).*
+*(atau jalankan `npm run seed --workspace server` ke `DATABASE_URL` container; pada `NODE_ENV=production` akun demo dan laporan contoh tidak dibuat).*
 
 ## Variabel Lingkungan (`.env`)
 
@@ -67,15 +66,20 @@ docker compose exec server npx prisma db push --schema=prisma/schema.prisma
 |---|---|---|
 | `NODE_ENV` | Ya | `development` \| `test` \| `production` |
 | `PORT` | Ya | Port backend (default `4000`) |
+| `TRUST_PROXY` | Tidak | Jumlah hop proxy tepercaya di depan Express (default `1`) |
 | `CLIENT_ORIGIN` | Ya | Origin CORS frontend (mis. `http://localhost:5173`) |
 | `DATABASE_URL` | Ya | Koneksi MySQL 8 (`mysql://user:pass@host:3306/laporwarga`) |
-| `JWT_ACCESS_SECRET` | Ya | Rahasia JWT access token (min 16 karakter) |
-| `JWT_REFRESH_SECRET` | Ya | Rahasia refresh token |
-| `OTP_PROVIDER` | Tidak | `console` (dev) \| `whatsapp` (prod) |
+| `JWT_ACCESS_SECRET` | Ya | Rahasia JWT access token (min 16 karakter dev, **wajib >=32 karakter non-default di production**) |
+| `JWT_REFRESH_SECRET` | Ya | Rahasia refresh token (min 16 karakter dev, **wajib >=32 karakter non-default di production**) |
+| `OTP_PROVIDER` | Ya | `console` (dev) \| `whatsapp` (wajib `whatsapp` di `production`) |
+| `OTP_API_URL` | Opsional | URL gateway WhatsApp OTP (default Fonnte `https://api.fonnte.com/send`) |
+| `OTP_API_KEY` | Di prod | Kunci API gateway WhatsApp OTP (wajib saat `OTP_PROVIDER=whatsapp` di `production`) |
+| `OTP_DAILY_GLOBAL_LIMIT` | Tidak | Kuota harian global pengiriman OTP (default `1000`) |
 | `GEMINI_API_KEY` | Opsional | Kunci API Google Gemini (jika kosong, klien memakai mode manual) |
 | `GEMINI_MODEL` | Opsional | Model Gemini multimodal (default `gemini-2.5-flash`) |
+| `GEMINI_DAILY_LIMIT` | Tidak | Kuota harian global analisis Gemini (default `500`) |
 | `SEED_SUPERADMIN_EMAIL` | Saat seed | Email akun `SUPER_ADMIN` |
-| `SEED_SUPERADMIN_PASSWORD` | Saat seed | Kata sandi akun `SUPER_ADMIN` |
+| `SEED_SUPERADMIN_PASSWORD` | Saat seed | Kata sandi akun `SUPER_ADMIN` (**wajib >=12 karakter non-default di production**) |
 
 ## Kredensial Demo (Hasil Seed Gresik)
 
