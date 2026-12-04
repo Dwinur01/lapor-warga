@@ -3,14 +3,14 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD wajib diisi}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-laporwarga}
-    ports:
-      - "3306:3306"
+      MYSQL_USER: ${MYSQL_USER:?MYSQL_USER wajib diisi}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD wajib diisi}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -26,20 +26,22 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
-      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost}
-      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-rootpassword}@mysql:3306/${MYSQL_DATABASE:-laporwarga}
-      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-ganti-dengan-string-acak-panjang-produksi}
-      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-ganti-dengan-string-acak-lain-produksi}
-      OTP_PROVIDER: ${OTP_PROVIDER:-console}
-      OTP_API_KEY: ${OTP_API_KEY:-}
+      TRUST_PROXY: 1
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:?CLIENT_ORIGIN wajib diisi}
+      DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE:-laporwarga}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET wajib diisi}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET wajib diisi}
+      OTP_PROVIDER: whatsapp
+      OTP_API_URL: ${OTP_API_URL:-https://api.fonnte.com/send}
+      OTP_API_KEY: ${OTP_API_KEY:?OTP_API_KEY wajib diisi}
+      OTP_DAILY_GLOBAL_LIMIT: ${OTP_DAILY_GLOBAL_LIMIT:-1000}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
-      SEED_SUPERADMIN_EMAIL: ${SEED_SUPERADMIN_EMAIL:-admin@laporwarga.local}
-      SEED_SUPERADMIN_PASSWORD: ${SEED_SUPERADMIN_PASSWORD:-LaporWarga2026!}
+      GEMINI_DAILY_LIMIT: ${GEMINI_DAILY_LIMIT:-500}
+      SEED_SUPERADMIN_EMAIL: ${SEED_SUPERADMIN_EMAIL:?SEED_SUPERADMIN_EMAIL wajib diisi}
+      SEED_SUPERADMIN_PASSWORD: ${SEED_SUPERADMIN_PASSWORD:?SEED_SUPERADMIN_PASSWORD wajib diisi}
       UPLOAD_DIR: ./uploads
       MAX_UPLOAD_MB: 8
-    ports:
-      - "4000:4000"
     volumes:
       - uploads_data:/app/server/uploads
 

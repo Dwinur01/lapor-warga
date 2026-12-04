@@ -198,6 +198,11 @@ async function main() {
     },
   });
 
+  if (env.NODE_ENV === 'production') {
+    console.log('Mode production: akun demo dan laporan contoh tidak dibuat.');
+    return;
+  }
+
   // 5. Admin + 2 Officer per dinas
   const adminByDept = new Map<number, string>();
   const officersByDept = new Map<number, string[]>();

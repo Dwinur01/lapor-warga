@@ -5,7 +5,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { env } from './config/env.js';
-import { logger } from './config/logger.js';
+import { LOG_REDACT_PATHS, logger } from './config/logger.js';
 import { errorHandler, notFoundHandler } from './middlewares/error.js';
 import { apiRateLimiter } from './middlewares/rateLimit.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
@@ -19,6 +19,7 @@ import { sendSuccess } from './utils/response.js';
 export function createApp(): express.Express {
   const app = express();
 
+  app.set('trust proxy', env.TRUST_PROXY);
   app.use(helmet());
   app.use(
     cors({
@@ -28,7 +29,15 @@ export function createApp(): express.Express {
   );
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
-  app.use(pinoHttp({ logger }));
+  app.use(
+    pinoHttp({
+      logger,
+      redact: {
+        paths: LOG_REDACT_PATHS,
+        censor: '[REDACTED]',
+      },
+    }),
+  );
   app.use('/uploads', express.static(path.resolve(env.UPLOAD_DIR)));
   app.use('/api/v1', apiRateLimiter);
 

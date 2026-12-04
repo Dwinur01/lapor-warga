@@ -1,6 +1,10 @@
 import { Router } from 'express';
 import { authenticate } from '../../middlewares/auth.js';
-import { authRateLimiter } from '../../middlewares/rateLimit.js';
+import {
+  adminLoginLimiters,
+  otpRequestLimiters,
+  otpVerifyLimiter,
+} from '../../middlewares/rateLimit.js';
 import { validate } from '../../middlewares/validate.js';
 import {
   adminLoginHandler,
@@ -15,21 +19,21 @@ export const authRouter = Router();
 
 authRouter.post(
   '/otp/request',
-  authRateLimiter,
+  ...otpRequestLimiters,
   validate({ body: otpRequestSchema }),
   requestOtpHandler,
 );
 
 authRouter.post(
   '/otp/verify',
-  authRateLimiter,
+  otpVerifyLimiter,
   validate({ body: otpVerifySchema }),
   verifyOtpHandler,
 );
 
 authRouter.post(
   '/admin/login',
-  authRateLimiter,
+  ...adminLoginLimiters,
   validate({ body: adminLoginSchema }),
   adminLoginHandler,
 );

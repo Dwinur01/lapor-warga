@@ -5,7 +5,11 @@ import { env } from '../src/config/env.js';
 
 const mockPrisma = vi.hoisted(() => ({
   reportDraft: {
+    findMany: vi.fn(),
     deleteMany: vi.fn(),
+  },
+  reportPhoto: {
+    findMany: vi.fn(),
   },
   report: {
     findMany: vi.fn(),
@@ -38,13 +42,23 @@ describe('Maintenance Jobs & CSV Export', () => {
     vi.clearAllMocks();
   });
 
-  it('cleanupExpiredDrafts menghapus ReportDraft kedaluwarsa', async () => {
+  it('cleanupExpiredDrafts menghapus ReportDraft kedaluwarsa dan memeriksa foto yatim', async () => {
+    mockPrisma.reportDraft.findMany.mockResolvedValue([
+      { id: 'draft-1', photoUrls: ['/uploads/reports/orphan.jpg'] },
+      { id: 'draft-2', photoUrls: ['/uploads/reports/used.jpg'] },
+      { id: 'draft-3', photoUrls: [] },
+    ]);
+    mockPrisma.reportPhoto.findMany.mockResolvedValue([{ url: '/uploads/reports/used.jpg' }]);
     mockPrisma.reportDraft.deleteMany.mockResolvedValue({ count: 3 });
 
     const count = await cleanupExpiredDrafts(new Date('2026-06-01T12:00:00Z'));
 
     expect(count).toBe(3);
-    expect(mockPrisma.reportDraft.deleteMany).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.reportDraft.findMany).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.reportPhoto.findMany).toHaveBeenCalledTimes(1);
+    expect(mockPrisma.reportDraft.deleteMany).toHaveBeenCalledWith({
+      where: { id: { in: ['draft-1', 'draft-2', 'draft-3'] } },
+    });
   });
 
   it('notifyOverdueSlaReports mengirim notifikasi ke admin dinas untuk laporan terlambat', async () => {

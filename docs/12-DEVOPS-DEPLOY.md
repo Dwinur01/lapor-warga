@@ -56,13 +56,21 @@ server {
   server_name _;
   root /usr/share/nginx/html;
   index index.html;
-  client_max_body_size 30m;
+  client_max_body_size 26M;
 
   gzip on;
-  gzip_types text/css application/javascript application/json image/svg+xml;
+  gzip_vary on;
+  gzip_min_length 1024;
+  gzip_types text/plain text/css application/javascript application/json image/svg+xml application/manifest+json;
+
+  add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none';" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "camera=(self), geolocation=(self)" always;
 
   location /api/ {
-    proxy_pass http://server:4000;
+    proxy_pass http://server:4000/api/;
+    proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -71,18 +79,28 @@ server {
   }
 
   location /uploads/ {
-    proxy_pass http://server:4000;
+    proxy_pass http://server:4000/uploads/;
     expires 7d;
-    add_header Cache-Control "public";
+    add_header Cache-Control "public" always;
   }
 
-  location ~* \.(js|css|woff2|png|jpg|svg)$ {
-    expires 30d;
-    add_header Cache-Control "public, immutable";
+  location = /sw.js {
+    expires -1;
+    add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+  }
+
+  location = /index.html {
+    expires -1;
+    add_header Cache-Control "no-cache, no-store, must-revalidate" always;
+  }
+
+  location /assets/ {
+    expires 1y;
+    add_header Cache-Control "public, immutable" always;
   }
 
   location / {
-    try_files $uri /index.html;
+    try_files $uri $uri/ /index.html;
   }
 }
 ```

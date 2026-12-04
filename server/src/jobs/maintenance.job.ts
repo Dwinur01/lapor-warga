@@ -1,18 +1,85 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import cron from 'node-cron';
 import { prisma } from '../config/db.js';
+import { env } from '../config/env.js';
 import { logger } from '../config/logger.js';
 
+function resolveUploadFilePath(uploadUrl: string): string | null {
+  if (!uploadUrl.startsWith('/uploads/')) return null;
+  const uploadRoot = path.resolve(env.UPLOAD_DIR);
+  const relative = uploadUrl.slice('/uploads/'.length);
+  const resolved = path.resolve(uploadRoot, relative);
+  if (!resolved.startsWith(uploadRoot + path.sep)) {
+    return null;
+  }
+  return resolved;
+}
+
 /**
- * Menghapus ReportDraft yang sudah melewati batas kedaluwarsa (expiresAt).
+ * Menghapus ReportDraft yang sudah melewati batas kedaluwarsa (expiresAt)
+ * beserta file foto yatim di disk yang tidak dipakai oleh laporan mana pun.
  */
 export async function cleanupExpiredDrafts(now: Date = new Date()): Promise<number> {
-  const result = await prisma.reportDraft.deleteMany({
+  const expiredDrafts = await prisma.reportDraft.findMany({
     where: {
       expiresAt: { lt: now },
     },
+    select: {
+      id: true,
+      photoUrls: true,
+    },
   });
+
+  if (expiredDrafts.length === 0) {
+    return 0;
+  }
+
+  const candidateUrls = new Set<string>();
+  for (const draft of expiredDrafts) {
+    if (Array.isArray(draft.photoUrls)) {
+      for (const item of draft.photoUrls) {
+        if (typeof item === 'string') {
+          candidateUrls.add(item);
+        }
+      }
+    }
+  }
+
+  let deletedFiles = 0;
+  if (candidateUrls.size > 0) {
+    const referenced = await prisma.reportPhoto.findMany({
+      where: { url: { in: [...candidateUrls] } },
+      select: { url: true },
+    });
+    const referencedSet = new Set(referenced.map((r) => r.url));
+
+    for (const url of candidateUrls) {
+      if (referencedSet.has(url)) continue;
+      const diskPath = resolveUploadFilePath(url);
+      if (!diskPath) continue;
+      try {
+        await fs.unlink(diskPath);
+        deletedFiles++;
+      } catch (err) {
+        if ((err as NodeJS.ErrnoException).code !== 'ENOENT') {
+          logger.warn({ err, diskPath }, 'Gagal menghapus file foto draf kedaluwarsa');
+        }
+      }
+    }
+  }
+
+  const result = await prisma.reportDraft.deleteMany({
+    where: {
+      id: { in: expiredDrafts.map((d) => d.id) },
+    },
+  });
+
   if (result.count > 0) {
-    logger.info({ deletedCount: result.count }, 'Membersihkan ReportDraft kedaluwarsa');
+    logger.info(
+      { deletedCount: result.count, deletedFiles },
+      'Membersihkan ReportDraft kedaluwarsa dan file foto yatim',
+    );
   }
   return result.count;
 }

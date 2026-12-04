@@ -4,7 +4,64 @@ import { logger } from '../../config/logger.js';
 import { SYSTEM_PROMPT } from './triage.prompt.js';
 import { CATEGORY_SLUGS, sanitizeTriageOutput, TriageSchema, type Triage } from './triage.schema.js';
 
-const TIMEOUT_MS = 10_000;
+const PER_ATTEMPT_TIMEOUT_MS = 8_000;
+const CIRCUIT_FAILURE_THRESHOLD = 5;
+const CIRCUIT_COOLDOWN_MS = 60_000;
+
+interface GeminiGuardState {
+  dateKey: string;
+  dailyCount: number;
+  consecutiveFailures: number;
+  circuitOpenUntil: number;
+}
+
+const guardState: GeminiGuardState = {
+  dateKey: new Date().toISOString().slice(0, 10),
+  dailyCount: 0,
+  consecutiveFailures: 0,
+  circuitOpenUntil: 0,
+};
+
+export function resetGeminiGuardForTests(): void {
+  guardState.dateKey = new Date().toISOString().slice(0, 10);
+  guardState.dailyCount = 0;
+  guardState.consecutiveFailures = 0;
+  guardState.circuitOpenUntil = 0;
+}
+
+function checkAndReserveQuota(nowMs = Date.now()): void {
+  if (guardState.circuitOpenUntil > nowMs) {
+    throw new Error('AI_CIRCUIT_OPEN');
+  }
+
+  const todayKey = new Date(nowMs).toISOString().slice(0, 10);
+  if (guardState.dateKey !== todayKey) {
+    guardState.dateKey = todayKey;
+    guardState.dailyCount = 0;
+  }
+
+  if (guardState.dailyCount >= env.GEMINI_DAILY_LIMIT) {
+    throw new Error('AI_DAILY_QUOTA_EXCEEDED');
+  }
+
+  guardState.dailyCount += 1;
+}
+
+function recordSuccess(): void {
+  guardState.consecutiveFailures = 0;
+  guardState.circuitOpenUntil = 0;
+}
+
+function recordFailure(nowMs = Date.now()): void {
+  guardState.consecutiveFailures += 1;
+  if (guardState.consecutiveFailures >= CIRCUIT_FAILURE_THRESHOLD) {
+    guardState.circuitOpenUntil = nowMs + CIRCUIT_COOLDOWN_MS;
+    logger.warn(
+      { openForMs: CIRCUIT_COOLDOWN_MS, failures: guardState.consecutiveFailures },
+      'Circuit breaker Gemini aktif sementara',
+    );
+  }
+}
 
 const responseSchema: Schema = {
   type: Type.OBJECT,
@@ -27,13 +84,32 @@ export interface TriagePhotosOptions {
   lng: number;
 }
 
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('AI_TIMEOUT')), timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+    }
+  }
+}
+
 /**
- * Mengirim foto laporan ke Gemini API dengan timeout 10 detik dan 1x percobaan ulang.
+ * Mengirim foto laporan ke Gemini API dengan timeout 8 detik/percobaan, 1x retry,
+ * kuota harian global, dan circuit breaker.
  */
 export async function triagePhotos(opts: TriagePhotosOptions): Promise<Triage> {
   if (!env.GEMINI_API_KEY) {
     throw new Error('GEMINI_API_KEY belum dikonfigurasi');
   }
+
+  checkAndReserveQuota();
 
   const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
   const userText =
@@ -61,12 +137,7 @@ export async function triagePhotos(opts: TriagePhotosOptions): Promise<Triage> {
       },
     });
 
-    const res = await Promise.race([
-      call,
-      new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('AI_TIMEOUT')), TIMEOUT_MS),
-      ),
-    ]);
+    const res = await withTimeout(call, PER_ATTEMPT_TIMEOUT_MS);
 
     const durationMs = Date.now() - startedAt;
     logger.info(
@@ -84,9 +155,18 @@ export async function triagePhotos(opts: TriagePhotosOptions): Promise<Triage> {
   };
 
   try {
-    return await attempt(1);
+    const result = await attempt(1);
+    recordSuccess();
+    return result;
   } catch (firstErr) {
     logger.warn({ err: firstErr }, 'Percobaan pertama triase Gemini gagal, mengulang 1x');
-    return await attempt(2);
+    try {
+      const retryResult = await attempt(2);
+      recordSuccess();
+      return retryResult;
+    } catch (secondErr) {
+      recordFailure();
+      throw secondErr;
+    }
   }
 }
