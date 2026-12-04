@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowLeft, KeyRound, Phone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { z } from 'zod';
 import { CitizenShell } from '../../components/layout/CitizenShell';
 import { Button, Card, Input, useToastStore } from '../../components/ui';
@@ -10,12 +10,25 @@ import { apiFetch, ApiRequestError } from '../../lib/api';
 import { useAuthStore } from '../../lib/auth';
 import type { User } from '../../types/api';
 
+export function normalizePhoneInput(raw: string): string {
+  return raw.replace(/[\s-]/g, '').trim();
+}
+
+export function resolveSafeReturnTo(raw: string | undefined | null): string {
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) {
+    return '/beranda';
+  }
+  return raw;
+}
+
 const phoneSchema = z.object({
-  phone: z
-    .string()
-    .trim()
-    .min(10, 'Nomor HP minimal 10 digit')
-    .regex(/^(08|\+628|628)[0-9]{8,12}$/, 'Gunakan nomor HP Indonesia (08... atau +628...)'),
+  phone: z.preprocess(
+    (v) => (typeof v === 'string' ? normalizePhoneInput(v) : v),
+    z
+      .string()
+      .min(10, 'Nomor HP minimal 10 digit')
+      .regex(/^(08|\+628|628)[0-9]{8,12}$/, 'Gunakan nomor HP Indonesia (08... atau +628...)'),
+  ),
 });
 
 const verifySchema = z.object({
@@ -28,8 +41,14 @@ type VerifyForm = z.infer<typeof verifySchema>;
 
 export function LoginOtpPage() {
   const navigate = useNavigate();
-  const { setSession } = useAuthStore();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const { accessToken, setSession } = useAuthStore();
   const showToast = useToastStore((s) => s.show);
+
+  const returnTo = resolveSafeReturnTo(
+    (location.state as { returnTo?: string } | null)?.returnTo ?? searchParams.get('returnTo'),
+  );
 
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
   const [phoneValue, setPhoneValue] = useState('');
@@ -50,16 +69,21 @@ export function LoginOtpPage() {
     resolver: zodResolver(verifySchema),
   });
 
+  if (accessToken) {
+    return <Navigate to={returnTo} replace />;
+  }
+
   const onRequestOtp = async (values: PhoneForm) => {
+    const normalizedPhone = normalizePhoneInput(values.phone);
     try {
       await apiFetch<{ message: string; expiresInSeconds: number }>('/auth/otp/request', {
         method: 'POST',
-        body: JSON.stringify({ phone: values.phone }),
+        body: JSON.stringify({ phone: normalizedPhone }),
       });
-      setPhoneValue(values.phone);
+      setPhoneValue(normalizedPhone);
       setStep('otp');
       setCooldown(60);
-      showToast('Kode OTP dikirim. Cek log server pada mode pengembangan.', 'success');
+      showToast('Kode OTP dikirim ke WhatsApp kamu.', 'success');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Gagal mengirim OTP', 'error');
     }
@@ -77,11 +101,11 @@ export function LoginOtpPage() {
       });
       setSession(data.accessToken, data.user);
       showToast(`Selamat datang, ${data.user.name}!`, 'success');
-      navigate('/beranda', { replace: true });
+      navigate(returnTo, { replace: true });
     } catch (err) {
       if (err instanceof ApiRequestError && err.details?.some((d) => d.field === 'name')) {
         setNeedsName(true);
-        showToast('Pengguna baru terdeteksi. Silakan isi nama lengkap Anda.', 'info');
+        showToast('Pengguna baru terdeteksi. Silakan isi nama lengkap kamu.', 'info');
         return;
       }
       showToast(err instanceof Error ? err.message : 'Verifikasi OTP gagal', 'error');
@@ -111,7 +135,7 @@ export function LoginOtpPage() {
             <h1 className="text-headline-md text-on-surface">Masuk ke LaporWarga</h1>
             <p className="text-body-md text-on-surface-variant">
               {step === 'phone'
-                ? 'Masukkan nomor WhatsApp/HP Anda untuk menerima kode OTP.'
+                ? 'Masukkan nomor WhatsApp/HP kamu untuk menerima kode OTP.'
                 : `Masukkan 6 digit kode OTP yang dikirim ke ${phoneValue}.`}
             </p>
           </div>
@@ -123,7 +147,9 @@ export function LoginOtpPage() {
               <Input
                 label="Nomor HP"
                 type="tel"
-                placeholder="081234567890"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="0812 3456 7890"
                 error={phoneForm.formState.errors.phone?.message}
                 {...phoneForm.register('phone')}
               />
@@ -142,6 +168,7 @@ export function LoginOtpPage() {
               <Input
                 label="Kode OTP (6 digit)"
                 inputMode="numeric"
+                autoComplete="one-time-code"
                 maxLength={6}
                 placeholder="123456"
                 error={verifyForm.formState.errors.code?.message}
@@ -151,6 +178,7 @@ export function LoginOtpPage() {
               {needsName && (
                 <Input
                   label="Nama Lengkap"
+                  autoComplete="name"
                   placeholder="Contoh: Budi Santoso"
                   helperText="Diperlukan untuk pendaftaran akun baru"
                   error={verifyForm.formState.errors.name?.message}

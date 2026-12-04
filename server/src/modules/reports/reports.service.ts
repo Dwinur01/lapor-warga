@@ -503,7 +503,7 @@ export class ReportsService {
 
   async getReportById(id: string, viewer?: AuthUser) {
     const report = await prisma.report.findUnique({
-      where: { id },
+      where: id.startsWith('LW-') ? { ticketCode: id } : { id },
       include: {
         category: { select: { id: true, slug: true, name: true, icon: true } },
         department: { select: { id: true, code: true, name: true } },

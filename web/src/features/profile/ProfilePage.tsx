@@ -6,6 +6,7 @@ import { CitizenShell } from '../../components/layout/CitizenShell';
 import { Button, Card, Input, Modal, useToastStore } from '../../components/ui';
 import { apiFetch } from '../../lib/api';
 import { useAuthStore } from '../../lib/auth';
+import { queryClient } from '../../lib/query';
 import type { User } from '../../types/api';
 
 export function ProfilePage() {
@@ -38,6 +39,7 @@ export function ProfilePage() {
       // Tetap bersihkan sesi lokal
     }
     clearSession();
+    queryClient.clear();
     navigate('/masuk', { replace: true });
   };
 

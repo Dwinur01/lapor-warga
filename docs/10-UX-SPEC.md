@@ -65,6 +65,7 @@ Kartu Hasil AI (bg gradien indigo tipis, border indigo 200, radius 16):
 4. Baris Dinas Tujuan + "Ubah".
 5. Bar keyakinan 6px.
 6. Disclaimer: "Kamu bisa mengoreksi sebelum mengirim."
+7. Deteksi duplikat: bila ada laporan terbuka (`BARU`/`DIVERIFIKASI`/`DIPROSES`) dengan kategori sama dalam radius 150 m, tampilkan kartu "Laporan serupa di dekatmu" (maks 3) dengan tautan "Dukung laporan ini".
 
 Varian:
 | Kondisi | Tampilan |

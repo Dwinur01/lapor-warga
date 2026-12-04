@@ -15,6 +15,7 @@ import { useState, type ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../lib/api';
 import { useAuthStore } from '../lib/auth';
+import { queryClient } from '../lib/query';
 import type { Role } from '../types/api';
 
 interface AdminLayoutProps {
@@ -82,6 +83,7 @@ export function AdminLayout({ title, searchValue, onSearchChange, children }: Ad
       // Abaikan error logout
     }
     clearSession();
+    queryClient.clear();
     navigate('/admin/masuk', { replace: true });
   };
 

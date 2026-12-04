@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Skeleton, ToastContainer } from '../components/ui';
 import { useAuthStore } from '../lib/auth';
 import type { Role } from '../types/api';
@@ -72,8 +72,10 @@ const AdminUsersSettingsPage = lazy(() =>
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const accessToken = useAuthStore((s) => s.accessToken);
+  const location = useLocation();
   if (!accessToken) {
-    return <Navigate to="/masuk" replace />;
+    const returnTo = `${location.pathname}${location.search}`;
+    return <Navigate to="/masuk" state={{ returnTo }} replace />;
   }
   return <>{children}</>;
 }
@@ -119,11 +121,36 @@ export function AppRouter() {
           <Route path="/peta" element={<PublicMapPage />} />
           <Route path="/laporan/:id" element={<ReportDetailPage />} />
 
+          <Route path="/lapor" element={<Navigate to="/lapor/foto" replace />} />
           <Route
-            path="/lapor"
+            path="/lapor/foto"
             element={
               <RequireAuth>
                 <CreateReportPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/lapor/lokasi"
+            element={
+              <RequireAuth>
+                <CreateReportPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/lapor/analisis"
+            element={
+              <RequireAuth>
+                <CreateReportPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/lapor/sukses/:ticket"
+            element={
+              <RequireAuth>
+                <ReportSuccessPage />
               </RequireAuth>
             }
           />

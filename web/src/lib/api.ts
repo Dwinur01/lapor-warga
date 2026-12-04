@@ -1,5 +1,6 @@
 import type { User } from '../types/api';
 import { useAuthStore } from './auth';
+import { queryClient } from './query';
 
 export interface ApiSuccess<T> {
   success: true;
@@ -42,7 +43,36 @@ export class ApiRequestError extends Error {
   }
 }
 
+export interface ApiFetchOptions extends RequestInit {
+  timeoutMs?: number;
+}
+
+const DEFAULT_TIMEOUT_MS = 30_000;
+
 let refreshPromise: Promise<string | null> | null = null;
+
+function friendlyHttpError(status: number): string {
+  if (status === 413) {
+    return 'Ukuran foto terlalu besar untuk dikirim. Coba kurangi jumlah atau ukuran foto.';
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return 'Server sedang sibuk atau dalam pemeliharaan. Coba lagi sebentar ya.';
+  }
+  if (status >= 500) {
+    return 'Terjadi gangguan di server. Coba lagi beberapa saat lagi.';
+  }
+  return `Permintaan gagal diproses (${status}).`;
+}
+
+async function parseJsonSafely<T>(response: Response): Promise<ApiResponse<T> | null> {
+  const text = await response.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text) as ApiResponse<T>;
+  } catch {
+    return null;
+  }
+}
 
 async function tryRefreshAccessToken(): Promise<string | null> {
   if (refreshPromise) {
@@ -54,14 +84,17 @@ async function tryRefreshAccessToken(): Promise<string | null> {
       const res = await fetch('/api/v1/auth/refresh', {
         method: 'POST',
         credentials: 'include',
+        signal: AbortSignal.timeout(10_000),
       });
       if (!res.ok) {
         useAuthStore.getState().clearSession();
+        queryClient.clear();
         return null;
       }
-      const payload = (await res.json()) as ApiResponse<{ accessToken: string; user: User }>;
-      if (!payload.success) {
+      const payload = await parseJsonSafely<{ accessToken: string; user: User }>(res);
+      if (!payload || !payload.success) {
         useAuthStore.getState().clearSession();
+        queryClient.clear();
         return null;
       }
       useAuthStore.getState().setSession(payload.data.accessToken, payload.data.user);
@@ -78,13 +111,14 @@ async function tryRefreshAccessToken(): Promise<string | null> {
 
 export async function apiFetchWithMeta<T>(
   path: string,
-  init: RequestInit = {},
+  init: ApiFetchOptions = {},
   retryOnUnauth = true,
 ): Promise<{ data: T; meta?: ApiSuccess<T>['meta'] }> {
+  const { timeoutMs = DEFAULT_TIMEOUT_MS, signal: externalSignal, ...fetchInit } = init;
   const token = useAuthStore.getState().accessToken;
-  const isFormData = init.body instanceof FormData;
+  const isFormData = fetchInit.body instanceof FormData;
 
-  const headers = new Headers(init.headers);
+  const headers = new Headers(fetchInit.headers);
   if (!isFormData && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
@@ -92,11 +126,36 @@ export async function apiFetchWithMeta<T>(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(`/api/v1${path}`, {
-    ...init,
-    credentials: 'include',
-    headers,
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const onExternalAbort = () => controller.abort();
+  externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
+
+  let response: Response;
+  try {
+    response = await fetch(`/api/v1${path}`, {
+      ...fetchInit,
+      credentials: 'include',
+      headers,
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') {
+      throw new ApiRequestError(
+        408,
+        'REQUEST_TIMEOUT',
+        'Koneksi terlalu lambat (waktu habis). Periksa jaringanmu lalu coba lagi.',
+      );
+    }
+    throw new ApiRequestError(
+      0,
+      'NETWORK_ERROR',
+      'Tidak dapat terhubung ke server. Periksa koneksi internetmu.',
+    );
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener('abort', onExternalAbort);
+  }
 
   if (response.status === 401 && retryOnUnauth && !path.startsWith('/auth/')) {
     const newToken = await tryRefreshAccessToken();
@@ -106,12 +165,16 @@ export async function apiFetchWithMeta<T>(
     }
   }
 
-  const payload = (await response.json()) as ApiResponse<T>;
+  const payload = await parseJsonSafely<T>(response);
+  if (!payload) {
+    throw new ApiRequestError(response.status, 'HTTP_ERROR', friendlyHttpError(response.status));
+  }
+
   if (!payload.success) {
     throw new ApiRequestError(
       response.status,
       payload.error.code,
-      payload.error.message || 'Terjadi kesalahan pada server',
+      payload.error.message,
       payload.error.details,
     );
   }
@@ -119,7 +182,7 @@ export async function apiFetchWithMeta<T>(
   return { data: payload.data, meta: payload.meta };
 }
 
-export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const result = await apiFetchWithMeta<T>(path, init);
-  return result.data;
+export async function apiFetch<T>(path: string, init: ApiFetchOptions = {}): Promise<T> {
+  const res = await apiFetchWithMeta<T>(path, init);
+  return res.data;
 }

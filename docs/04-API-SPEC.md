@@ -59,7 +59,7 @@ Base URL: `/api/v1` | Format: JSON | Auth: `Authorization: Bearer <accessToken>`
 | POST | `/reports` | CITIZEN | Body `{draftId, title, description?, categoryId, urgency, departmentId?, address, isAnonymous}`. Buat laporan final, tiket, SLA, log, notifikasi |
 | GET | `/reports/mine` | CITIZEN | Laporan saya. Filter `status` |
 | GET | `/reports/public` | - | Laporan publik. Filter `bbox`, `categoryId`, `status`, `urgency`, `near=lat,lng&radius=m` |
-| GET | `/reports/:id` | opsional | Detail (hormati anonim) + foto + timeline + dinas + petugas |
+| GET | `/reports/:id` | opsional | Detail berdasarkan ID atau `ticketCode` (`LW-...`) + foto + timeline + dinas + petugas (hormati anonim) |
 | POST | `/reports/:id/support` | CITIZEN | Dukung (idempoten). `DELETE` untuk batal |
 | GET | `/reports/:id/comments` | opsional | Komentar publik |
 | POST | `/reports/:id/comments` | user | Body `{body}` |
@@ -125,7 +125,9 @@ Semua butuh peran `OFFICER`/`ADMIN`/`SUPER_ADMIN` dengan pembatasan dinas (FR-AD
 ## 8. Rate Limit
 | Grup | Batas |
 |---|---|
-| `/auth/otp/*`, `/auth/admin/login` | 5 per 15 menit per IP+nomor/email |
+| `/auth/otp/request` | 5/15m per nomor, 15/15m per IP, + kuota harian global |
+| `/auth/otp/verify` | 15/15m per nomor |
+| `/auth/admin/login` | 10/15m per IP, 5/15m per email |
 | `/reports/analyze` | 10 per jam per pengguna |
 | `POST /reports` | 10 per hari per pengguna |
 | Lainnya | 100 per menit per pengguna |
